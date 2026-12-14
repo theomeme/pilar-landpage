@@ -1,0 +1,313 @@
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/newsreader-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  --paper: #fbfbff;
+  --wash: #eeeffb;
+  --sky: 240 241 255;
+  --ink: #20234d;
+  --body: #44496c;
+  --accent: #5557a8;
+  --border: #cfd1eb;
+  --card: #fff;
+  --button: #242653;
+  --button-text: #fff;
+  --hover: #484a8b;
+  --quiet: #5a5e80;
+  --success: #186249;
+  --error: #9b2d42;
+  --shadow: 0 8px 30px #1b25551a;
+  --display: "Newsreader", Georgia, serif;
+  --mono: "IBM Plex Mono", monospace;
+  color-scheme: light;
+}
+:root:is([data-theme=dark], [data-system-dark]) {
+  --paper: #101128;
+  --wash: #191b39;
+  --sky: 19 21 49;
+  --ink: #f2f1ff;
+  --body: #d1d3ee;
+  --accent: #b6b6ff;
+  --border: #393e69;
+  --card: #212346;
+  --button: #d1d2ff;
+  --button-text: #1e2144;
+  --hover: #e9eaff;
+  --quiet: #b1b6dc;
+  --success: #93e7c4;
+  --error: #ffb1bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.55 "IBM Plex Sans", sans-serif; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-decoration: none }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button, summary { cursor: pointer }
+h1, h2, h3, ol, p, dl, dd { margin: 0 }
+h1, h2 { font: 400 clamp(44px, 4.6vw, 68px)/1.03 var(--display); letter-spacing: -.033em }
+em { color: var(--accent) }
+.wrap { width: min(84%, 1240px); margin-inline: auto }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.skip { position: fixed; z-index: 10; top: -100px; padding: 12px; background: var(--card) }
+.skip:focus { top: 0 }
+.btn, .text-link { display: inline-flex; align-items: center; justify-content: center; gap: 14px; font-weight: 600 }
+.btn { border-radius: 100px; color: var(--button-text); background: var(--button); padding: 0 24px; min-height: 50px; white-space: nowrap }
+.btn:hover { background: var(--hover) }
+.btn:disabled { cursor: wait; opacity: .7 }
+.text-link:hover, .links a:hover, summary:hover { color: var(--accent) }
+
+/* A névoa mantém o texto legível sem esconder a gravura. */
+.hero { position: relative; isolation: isolate; background: rgb(var(--sky)) }
+.landscape, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; object-position: 52% 50% }
+.hero::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg, rgb(var(--sky) / .99) 0%, rgb(var(--sky) / .95) 24%, rgb(var(--sky) / .86) 40%, rgb(var(--sky) / .08) 63%, transparent 80%),
+              linear-gradient(rgb(var(--sky) / .8), transparent 25%);
+}
+:is([data-theme=dark], [data-system-dark]) .landscape { filter: brightness(.54) saturate(1.4) }
+:is([data-theme=dark], [data-system-dark]) .brand img { filter: brightness(0) invert(1) }
+nav, .links, .actions, .brand, footer .wrap { display: flex; align-items: center }
+nav { position: relative; justify-content: space-between; height: 90px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) }
+.brand { font: 400 40px/1 var(--display); letter-spacing: -.04em; gap: 11px; padding-top: 8px; -webkit-text-stroke: 1px }
+.brand img { margin-top: -8px }
+.links { gap: clamp(22px, 3vw, 48px); font-size: 15px; font-weight: 500; margin-left: 6% }
+.actions { gap: 20px }
+.actions button { width: 42px; height: 42px; place-items: center; border-radius: 50% }
+.theme { display: grid; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent) }
+.theme:hover, .toggle:hover { background: var(--wash) }
+.toggle, .theme .icon:last-child, :is([data-theme=dark], [data-system-dark]) .theme .icon:first-child { display: none }
+:is([data-theme=dark], [data-system-dark]) .theme .icon:last-child { display: block }
+.actions .btn { min-height: 44px; font-size: 15px; padding-inline: 21px; gap: 12px }
+.actions .btn .icon { width: 17px }
+
+.intro { padding-block: clamp(65px, 6.1vw, 104px) clamp(74px, 6.6vw, 118px); width: 53% }
+.label { font: 500 12px/1.5 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .13em; margin-bottom: 28px; display: flex; align-items: center; gap: 14px }
+.label::before { content: ""; background: currentColor; width: 32px; height: 1px }
+.open { margin-left: 5px; margin-bottom: 34px }
+.open::before { width: 8px; height: 8px; border-radius: 100%; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 14%, transparent) }
+h1 { font-size: clamp(68px, 7.45vw, 111px); line-height: .94; white-space: nowrap; letter-spacing: -.04em; margin-left: -.035em }
+h1 em { letter-spacing: -.03em }
+.lead { font-size: clamp(18px, 1.38vw, 21px); line-height: 1.52; color: var(--body); max-width: 25em; margin: 21px 0 32px }
+.waitlist { width: min(100%, 494px); border-radius: 60px; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--border); padding: 6px }
+.waitlist:not([hidden]) { display: flex }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0 }
+.waitlist label, .fine { display: flex; align-items: center; gap: 11px; color: var(--quiet) }
+.waitlist label { flex: 1; min-width: 0; padding-left: 16px }
+.waitlist input[type=email] { min-width: 0; width: 100%; height: 48px; outline: none }
+.waitlist input::placeholder { color: var(--quiet); opacity: 1 }
+.waitlist:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px }
+.fine { margin: 15px 0 0 6px; font-size: 14px; gap: 7px }
+.fine .icon { width: 16px; height: 16px; stroke-width: 2 }
+.waitlist + p:not(:empty) { margin-top: 16px; font-weight: 600; color: var(--success) }
+.waitlist + p.error { color: var(--error) }
+.waitlist[hidden] ~ .fine { display: none }
+
+.features { background: #22254e; color: #fff }
+.features .wrap { display: flex; padding-block: 45px; justify-content: space-between }
+.features .wrap > div { display: flex; align-items: center; gap: clamp(14px, 1.5vw, 24px) }
+.features .wrap > div + div { border-left: 1px solid #ffffff36; padding-left: clamp(24px, 4vw, 68px) }
+.features .icon { width: 35px; height: 35px; stroke-width: 1.45; color: #b8baf9 }
+.features h2 { font: 500 clamp(18px, 1.45vw, 22px)/1.25 "IBM Plex Sans", sans-serif; letter-spacing: -.025em }
+.features p { margin-top: 6px; font-size: clamp(14px, 1.1vw, 16px); color: #d0d2ef }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8% }
+.split, #painel, #lista { padding-block: clamp(76px, 8.5vw, 134px) }
+ol { list-style: none; padding: 0; margin-top: 32px; max-width: 490px }
+li { counter-increment: step; display: flex; gap: 20px; color: var(--body); padding: 17px 0; font-size: 17px }
+li + li { border-top: 1px solid var(--border) }
+li::before { content: "0" counter(step); font: 500 14px/1.9 var(--mono); color: var(--accent) }
+.demo, .metrics > div { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: clamp(24px, 3vw, 46px) }
+.demo { box-shadow: var(--shadow) }
+.product, .channels > div, dl > div, summary { display: flex; align-items: center; justify-content: space-between }
+.product { gap: 16px; padding-bottom: 26px; border-bottom: 1px solid var(--border) }
+.product strong { margin-left: auto; font: 500 15px var(--mono); white-space: nowrap }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.3 }
+.product p, .caption { font-size: 14px; color: var(--quiet) }
+.shirt { width: 56px; height: 56px; border-radius: 14px; background: var(--wash); display: grid; place-items: center; color: var(--accent) }
+.shirt .icon, .metrics .icon { width: 30px; height: 30px }
+.channels { padding-block: 14px 24px }
+.channels > div { padding: 11px 0; font-weight: 500 }
+.channels span { font-size: 14px; color: var(--success); display: flex; align-items: center; gap: 8px }
+.channels span::before, dt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor }
+.sold .channels > div + div span { color: var(--quiet) }
+.simulate { width: 100%; white-space: normal; padding: 12px }
+.caption { text-align: center; margin-top: 18px }
+#painel, #lista { background: var(--wash); text-align: center }
+#painel .label { justify-content: center }
+#painel .label::after { content: ""; height: 1px; width: 32px; background: currentColor }
+.desc, #lista p { margin: 18px auto 0; max-width: 520px; font-size: 19px; color: var(--body) }
+.metrics { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; margin-top: 50px; text-align: left }
+.metrics > div { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 2.6vw, 40px) }
+.metrics > div:first-child { background: #262951; color: #fff }
+.metrics h3 { font-size: 17px; font-weight: 500 }
+.metrics strong { font: 400 clamp(36px, 3.6vw, 54px)/1 var(--display); letter-spacing: -.04em; margin: 18px 0 6px }
+.metrics p { color: var(--quiet) }
+.metrics .icon { color: var(--accent); margin-bottom: 34px }
+.bar { display: flex; height: 8px; border-radius: 8px; overflow: hidden; margin: 12px 0 16px }
+.bar, dt::before { background: #d0d5ff }
+.bar span:first-child, dl div:first-child dt::before { background: #9b95fb }
+.bar span + span, dl div:nth-child(2) dt::before { background: #7ed3c4 }
+dl > div { font-size: 15px; margin-top: 5px }
+dt { display: flex; align-items: center; gap: 10px }
+.info { align-items: start }
+.info section { scroll-margin: 60px }
+.info p { text-align: left; margin-inline: 0 }
+.info b { white-space: nowrap }
+.info a { margin-top: 32px; border-bottom: 1px solid; padding-bottom: 4px }
+#duvidas h2 { font-size: clamp(36px, 3.1vw, 48px); margin-bottom: 30px }
+details { border-top: 1px solid var(--border) }
+details:last-child { border-bottom: 1px solid var(--border) }
+summary { list-style: none; padding: 20px 0; gap: 12px; font-size: 18px; font-weight: 500 }
+summary::-webkit-details-marker { display: none }
+details[open] .icon { transform: rotate(45deg) }
+details p { padding-bottom: 24px; color: var(--body) }
+#lista { background: linear-gradient(rgb(var(--sky) / .88), rgb(var(--sky) / .92)), url("assets/arco.jpg") center 56% / cover }
+#lista h2 { text-wrap: balance }
+#lista .waitlist { margin: 32px auto 0 }
+#lista .waitlist + p:not(:empty) { color: var(--ink); margin-inline: auto }
+footer .wrap { justify-content: space-between; padding-block: 32px }
+footer .text-link { font-size: 14px }
+
+@media (min-width: 1600px) {
+  /* Mantém o topo do arco abaixo da navegação em telas largas. */
+  .landscape { object-position: center 19% }
+}
+@media (max-width: 1160px) {
+  .wrap { width: 90% }
+  .links { margin-left: 0 }
+  .intro { width: 51% }
+  .lead { max-width: 23em }
+  .actions { gap: 12px }
+  .features .wrap > div + div { padding-left: 2.5vw }
+  .features .icon { width: 28px }
+  .split { gap: 5% }
+  .metrics { gap: 12px }
+}
+@media (max-width: 960px) {
+  .links { display: none }
+  .toggle { display: grid }
+  .toggle .icon:last-child, .expanded .toggle .icon:first-child { display: none }
+  .expanded .toggle .icon:last-child { display: block }
+  .expanded .links {
+    position: absolute; top: 90%; right: 0; z-index: 1; display: grid; gap: 0;
+    padding: 12px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .links a { padding: 12px 32px 12px 14px }
+  .intro { width: 55% }
+  .landscape { object-position: 60% center }
+  .intro .btn { padding-inline: 16px; gap: 8px }
+  .lead { max-width: 21em; text-wrap: pretty }
+  .features .wrap > div { flex-direction: column; align-items: start; width: 32%; gap: 10px }
+  .features .wrap { padding-block: 32px }
+  .hero::before { background: linear-gradient(90deg, rgb(var(--sky) / .98) 0%, rgb(var(--sky) / .9) 38%, transparent 73%), linear-gradient(rgb(var(--sky) / .88), transparent 25%) }
+  .product { gap: 10px }
+  .shirt { width: 40px; height: 40px }
+  h3, .metrics h3 { font-size: 16px }
+  .metrics { grid-template-columns: 1fr 1fr }
+  .metrics > div:first-child { grid-row: span 2 }
+  .metrics .icon { display: none }
+}
+@media (max-width: 760px) {
+  nav { height: 74px }
+  .brand { font-size: 34px; gap: 8px }
+  .brand img { width: 27px; height: 29px }
+  .actions { gap: 8px }
+  .actions .btn { padding: 0 15px; min-height: 40px; font-size: 14px; gap: 6px }
+  .actions button { width: 36px; height: 40px }
+  .theme { border: 0 }
+  .intro { width: 100%; text-align: center; padding: 55px 0 0 }
+  .hero { padding-bottom: clamp(284px, 74vw, 416px) }
+  .landscape, .hero::before { top: auto; height: clamp(314px, 87vw, 500px); object-position: 95% center }
+  .hero::before { background: linear-gradient(rgb(var(--sky)) 0%, rgb(var(--sky) / .9) 12%, transparent 37%) }
+  h1 { font-size: clamp(48px, 14.3vw, 84px); margin: 0 }
+  .open, .fine { justify-content: center; margin-left: 0 }
+  .open { font-size: 11px; margin-bottom: 26px }
+  .lead { margin: 18px auto 26px; max-width: 26em; font-size: 17px }
+  .waitlist { margin-inline: auto }
+  .fine { font-size: 13px }
+  .features .wrap, .split, .metrics { display: grid; grid-template-columns: 1fr; gap: 40px }
+  .features .wrap { gap: 0; padding-block: 10px; max-width: 460px }
+  .features .wrap > div { flex-direction: row; align-items: center; width: 100%; padding: 22px 4%; gap: 22px }
+  .features .wrap > div + div { padding-left: 4%; border-top: 1px solid #ffffff36; border-left: 0 }
+  .features p { margin-top: 3px }
+  .features .icon { width: 30px }
+  .split, #painel .wrap { max-width: 520px }
+  .split, #painel, #lista { padding-block: 68px }
+  .label { margin-bottom: 22px }
+  ol { margin-top: 16px }
+  li { font-size: 16px; padding-block: 14px }
+  .demo { padding: 22px 18px }
+  .demo .caption { min-height: 3.1em }
+  .simulate { font-size: 15px; gap: 8px }
+  .desc, #lista p { font-size: 17px }
+  .metrics { gap: 14px; margin-top: 34px }
+  .metrics > div { padding: 28px }
+  .info { gap: 64px }
+  summary { font-size: 16px }
+}
+@media (max-width: 480px) {
+  .lead { font-size: 16px; max-width: 23em }
+  .waitlist { padding: 5px }
+  .waitlist label { padding-left: 10px; gap: 8px }
+  .waitlist .btn, .intro .btn { font-size: 14px; gap: 7px; padding-inline: 14px; min-height: 46px }
+  .waitlist .icon { width: 17px }
+  .waitlist input[type=email] { height: 46px; font-size: 16px }
+  .waitlist input::placeholder { font-size: 14px }
+}
+@media (max-width: 380px) {
+  .actions { gap: 2px }
+  .actions .btn { padding-inline: 10px; font-size: 13px }
+  .brand { font-size: 31px; gap: 6px }
+  .actions .btn .icon, .waitlist label .icon, .shirt { display: none }
+  .fine { font-size: 12px }
+  .waitlist .btn, .intro .btn { padding-inline: 12px }
+  .simulate { font-size: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  a, button, summary, .icon { transition: color .2s, background-color .2s, transform .2s }
+  .btn:hover .icon, .text-link:hover .icon { transform: translateX(3px) }
+  .simulate:hover .icon { transform: rotate(45deg) }
+}

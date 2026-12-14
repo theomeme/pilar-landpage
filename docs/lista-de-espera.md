@@ -13,7 +13,7 @@ O formulário da landing page envia cada e-mail para uma planilha do Google, por
    - **Quem pode acessar:** Qualquer pessoa.
 5. Clique em **Implantar** e autorize o acesso com sua conta Google. (O Google mostra um aviso de "app não verificado" porque o script é seu; clique em "Avançado" e continue.)
 6. Copie a **URL do app da Web** (termina em `/exec`).
-7. Em `index.html`, cole essa URL na linha:
+7. Em [`app.js`](../app.js), cole essa URL na linha:
 
    ```js
    const LISTA_DE_ESPERA_URL = '';
@@ -26,5 +26,5 @@ Pronto. A primeira inscrição cria a aba **Inscritos** com as colunas `data`, `
 - **E-mails repetidos** não são gravados duas vezes.
 - **Spam:** o formulário tem um campo invisível que só robôs preenchem; essas inscrições são descartadas.
 - **Mudou o script?** Use **Implantar > Gerenciar implantações > editar (lápis) > Versão: Nova versão**. Assim a URL continua a mesma. Uma "Nova implantação" gera outra URL.
-- **Confirmação na página:** por limitação do Google, a página não consegue ler a resposta do script. Ela mostra "você está na lista" sempre que o envio sai do navegador, e só mostra erro se a conexão falhar. Teste uma inscrição e confira se ela apareceu na planilha.
+- **Confirmação na página:** por limitação do Google, a página não consegue ler a resposta do script. A mensagem “Cadastro enviado!” indica que o navegador concluiu o envio. Ela não confirma a gravação na planilha. Teste uma inscrição e confira se ela apareceu na planilha.
 - **LGPD:** a planilha guarda e-mails de pessoas. Mantenha o compartilhamento restrito e use os e-mails só para avisar sobre o lançamento.
