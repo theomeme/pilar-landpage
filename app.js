@@ -3,22 +3,18 @@
 const LISTA_DE_ESPERA_URL = 'https://script.google.com/macros/s/AKfycbz9dXrnq2mtCTNY890ivTm9HztDKjMJlp_iOYcvTcyS2qBcKh2Tc29DoLUKWDvtnlPQ/exec';
 
 const root = document.documentElement;
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const themeButton = document.querySelector('.theme');
 
-function syncTheme() {
-  root.toggleAttribute('data-system-dark', !root.dataset.theme && systemTheme.matches);
-  const dark = root.dataset.theme === 'dark' || root.hasAttribute('data-system-dark');
+function updateThemeLabel() {
+  const dark = root.dataset.theme === 'dark';
   themeButton.setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro');
-  return dark;
 }
 
-syncTheme();
-systemTheme.addEventListener('change', syncTheme);
+updateThemeLabel();
 themeButton.addEventListener('click', () => {
-  root.dataset.theme = syncTheme() ? 'light' : 'dark';
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('tema', root.dataset.theme); } catch {}
-  syncTheme();
+  updateThemeLabel();
 });
 
 const toggle = document.querySelector('.toggle');

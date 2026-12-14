@@ -8,6 +8,8 @@ Página de apresentação e lista de espera do **Pilar**, um gerenciador de esto
 
 ## O que a página demonstra
 
+A primeira visita usa o tema claro, independentemente do tema do sistema. O botão no cabeçalho salva a escolha do visitante no próprio navegador.
+
 Em **Como funciona**, selecione **Simular venda** para ver a última unidade de uma jaqueta sair no Mercado Livre. O saldo passa de um para zero e os anúncios da Amazon e do Enjoei aparecem como pausados. Selecione **Reiniciar simulação** para voltar ao estado inicial.
 
 A simulação roda no navegador e usa dados fictícios, assim como a prévia do painel financeiro. As integrações automáticas estão em desenvolvimento no [aplicativo](https://github.com/theomeme/pilar-app). Os preços e limites apresentados são provisórios.
