@@ -26,5 +26,5 @@ Pronto. A primeira inscrição cria a aba **Inscritos** com as colunas `data`, `
 - **E-mails repetidos** não são gravados duas vezes.
 - **Spam:** o formulário tem um campo invisível que só robôs preenchem; essas inscrições são descartadas.
 - **Mudou o script?** Use **Implantar > Gerenciar implantações > editar (lápis) > Versão: Nova versão**. Assim a URL continua a mesma. Uma "Nova implantação" gera outra URL.
-- **Confirmação na página:** por limitação do Google, a página não consegue ler a resposta do script. A mensagem “Cadastro enviado!” indica que o navegador concluiu o envio. Ela não confirma a gravação na planilha. Teste uma inscrição e confira se ela apareceu na planilha.
+- **Confirmação na página:** por limitação do Google, a página não consegue ler a resposta do script. A mensagem "Cadastro enviado." indica que o navegador concluiu o envio. Ela não confirma a gravação na planilha. Teste uma inscrição e confira se ela apareceu na planilha.
 - **LGPD:** a planilha guarda e-mails de pessoas. Mantenha o compartilhamento restrito e use os e-mails só para avisar sobre o lançamento.

@@ -4,7 +4,7 @@ Página de apresentação e lista de espera do **Pilar**, um gerenciador de esto
 
 [Ver página publicada](https://a3-kickoff-landpage.pages.dev/) · [Conhecer o aplicativo](https://github.com/theomeme/pilar-app) · [Configurar a lista de espera](docs/lista-de-espera.md)
 
-[![Página do Pilar com o título “Três canais. Um só estoque.” e o formulário de acesso antecipado](docs/pilar.jpg)](https://a3-kickoff-landpage.pages.dev/)
+[![Página do Pilar com o formulário da lista de espera e a ilustração do arco romano](docs/pilar.jpg)](https://a3-kickoff-landpage.pages.dev/)
 
 ## O que a página demonstra
 

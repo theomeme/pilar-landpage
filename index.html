@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pilar — Estoque sincronizado para Mercado Livre, Amazon e Enjoei</title>
-  <meta name="description" content="Sincronize seu estoque no Mercado Livre, na Amazon e no Enjoei. Acompanhe os recebimentos e o valor das suas mercadorias em um único painel. Entre na lista de espera do Pilar.">
+  <title>Pilar | Controle de estoque para quem vende em vários canais</title>
+  <meta name="description" content="Anuncia a mesma peça no Mercado Livre, na Amazon e no Enjoei? Simule uma venda e entre na lista de espera para testar a sincronização de estoque do Pilar.">
   <link rel="icon" href="assets/pilar.svg">
   <script>
     try {
@@ -44,7 +44,7 @@
       <a class="brand" href="#inicio"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a>
       <div class="links" id="links">
         <a href="#como-funciona">Como funciona</a>
-        <a href="#painel">Recursos</a>
+        <a href="#painel">Painel</a>
         <a href="#precos">Preços</a>
         <a href="#duvidas">Dúvidas</a>
       </div>
@@ -56,15 +56,15 @@
     </nav>
     <div class="intro" id="conteudo" tabindex="-1">
       <div class="label open">Lista de espera aberta</div>
-      <h1>Três canais.<br><em>Um só estoque.</em></h1>
-      <p class="lead">Venda no Mercado Livre, na Amazon e no Enjoei. Vendeu a última unidade em um canal? O Pilar pausa os anúncios nos outros dois.</p>
+      <h1>Evite vender <br>a mesma peça <br><em>duas vezes.</em></h1>
+      <p class="lead">Quando você vender a última unidade no Mercado&nbsp;Livre, o Pilar vai pausar os anúncios da peça na Amazon e no Enjoei.</p>
       <form method="post" class="waitlist" data-origem="topo" aria-label="Lista de espera">
         <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
         <label><svg aria-hidden="true" class="icon"><use href="#Mail"/></svg><input type="email" name="email" aria-label="Seu e-mail" placeholder="Seu e-mail" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" title="Inclua o domínio completo, como exemplo.com"></label>
         <button type="submit" class="btn"><span>Entrar na lista</span> <svg aria-hidden="true" class="icon"><use href="#ArrowRight"/></svg></button>
       </form>
       <p role="status"></p>
-      <p class="fine"><svg aria-hidden="true" class="icon"><use href="#Check"/></svg> Sem spam. Só avisamos quando o acesso abrir.</p>
+      <p class="fine"><svg aria-hidden="true" class="icon"><use href="#Check"/></svg> Só vamos avisar quando o teste começar.</p>
     </div>
   </div>
 </header>
@@ -72,26 +72,26 @@
 <main>
   <div class="features">
     <div class="wrap">
-      <div><svg aria-hidden="true" class="icon"><use href="#RefreshCw"/></svg><div><h2>Estoque sincronizado</h2><p>Uma venda atualiza os três canais.</p></div></div>
-      <div><svg aria-hidden="true" class="icon"><use href="#Wallet"/></svg><div><h2>Caixa unificado</h2><p>Todos os repasses em um só lugar.</p></div></div>
-      <div><svg aria-hidden="true" class="icon"><use href="#ChartColumnIncreasing"/></svg><div><h2>Valor em estoque</h2><p>Veja quanto tem em mercadoria.</p></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#RefreshCw"/></svg><div><h2>Estoque</h2><p>Confira quantas peças restam.</p></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#Wallet"/></svg><div><h2>Repasses</h2><p>Veja quanto cada canal vai pagar.</p></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#ChartColumnIncreasing"/></svg><div><h2>Custo do estoque</h2><p>Consulte quanto pagou pelas peças.</p></div></div>
     </div>
   </div>
   <section id="como-funciona" class="wrap split">
     <div>
       <div class="label">Como funciona</div>
-      <h2>Uma peça única.<br><em>Uma única venda.</em></h2>
+      <h2>Simule a venda <br><em>de uma jaqueta</em></h2>
       <ol>
-        <li>Conecte suas contas do Mercado Livre, da Amazon e do Enjoei ao Pilar.</li>
-        <li>Vincule os anúncios do mesmo produto pelo código (SKU) ou pelo título.</li>
-        <li>A cada venda, o Pilar atualiza o saldo nos três canais. Quando o estoque zera, os outros anúncios são pausados.</li>
+        <li>Você anuncia a mesma jaqueta em três canais. Só tem uma em estoque.</li>
+        <li>Depois de conectar as contas ao Pilar, você vincula os anúncios pelo código ou pelo título da jaqueta.</li>
+        <li>Um cliente compra a jaqueta no Mercado&nbsp;Livre. O que muda nos outros dois canais?</li>
       </ol>
     </div>
     <div class="demo">
       <div class="product">
         <div class="shirt"><svg aria-hidden="true" class="icon"><use href="#Shirt"/></svg></div>
-        <div><h3>Jaqueta jeans vintage</h3><p>SKU 0042 · Tamanho M</p></div>
-        <strong id="balance">1 un.</strong>
+        <div><h3>Jaqueta jeans</h3><p>Código 0042 · Tamanho M</p></div>
+        <strong id="balance">1 peça</strong>
       </div>
       <div class="channels">
         <div>Mercado Livre <span>Ativo</span></div>
@@ -99,18 +99,18 @@
         <div>Enjoei <span>Ativo</span></div>
       </div>
       <button class="btn simulate" type="button"><svg aria-hidden="true" class="icon"><use href="#RefreshCw"/></svg><span>Simular venda</span></button>
-      <p class="caption" role="status">Exemplo de venda no Mercado Livre.</p>
+      <p class="caption" role="status">Esta simulação não altera anúncios reais.</p>
     </div>
   </section>
 
   <section id="painel">
     <div class="wrap">
-      <div class="label">Recursos</div>
-      <h2>Do estoque <em>ao caixa.</em></h2>
-      <p class="desc">Veja quanto vai receber, quanto investiu nas peças e quais estão paradas há mais tempo.</p>
+      <div class="label">Prévia do painel</div>
+      <h2>Repasses e <em>custo do estoque</em></h2>
+      <p class="desc">Neste exemplo, a loja pagou R$ 4.760 pelas 61 peças que estão à venda há mais de 90 dias.</p>
       <div class="metrics">
         <div>
-          <h3>A receber em 30 dias</h3>
+          <h3>Repasses nos próximos 30 dias</h3>
           <strong>R$ 8.430</strong>
           <div class="bar"><span style="width:60.74%"></span><span style="width:26.93%"></span></div>
           <dl>
@@ -119,34 +119,33 @@
             <div><dt>Enjoei</dt><dd>R$ 1.040</dd></div>
           </dl>
         </div>
-        <div><svg aria-hidden="true" class="icon"><use href="#Layers"/></svg><h3>Custo total em estoque</h3><strong>R$ 23.910</strong><p>412 itens em três canais</p></div>
-        <div><svg aria-hidden="true" class="icon"><use href="#PackageOpen"/></svg><h3>Parado há mais de 90 dias</h3><strong>R$ 4.760</strong><p>61 itens sem venda</p></div>
+        <div><svg aria-hidden="true" class="icon"><use href="#Layers"/></svg><h3>Custo das peças em estoque</h3><strong>R$ 23.910</strong><p>412 peças</p></div>
+        <div><svg aria-hidden="true" class="icon"><use href="#PackageOpen"/></svg><h3>Sem venda há mais de 90 dias</h3><strong>R$ 4.760</strong><p>Custo de 61 peças</p></div>
       </div>
-      <p class="caption">Prévia do painel com dados de exemplo.</p>
     </div>
   </section>
 
   <div class="wrap split info">
     <section id="precos">
       <div class="label">Preços previstos</div>
-      <h2>Comece <em>grátis.</em></h2>
-      <p class="desc">Conecte até <b>20 produtos</b> sem custo. Acima desse limite, a mensalidade prevista é de <b>R$ 49 a R$ 99</b>.</p>
-      <p class="caption">Os preços e limites podem mudar até o lançamento.</p>
+      <h2>Plano <em>grátis</em></h2>
+      <p class="desc">Você poderá cadastrar até 20 produtos sem pagar. Acima desse limite, a mensalidade prevista é de <b>R$ 49 a R$ 99</b>.</p>
+      <p class="caption">Os valores e o limite do plano grátis podem mudar até o lançamento.</p>
       <a href="#lista" class="text-link">Entrar na lista de espera <svg aria-hidden="true" class="icon"><use href="#ArrowRight"/></svg></a>
     </section>
     <section id="duvidas">
       <h2>Dúvidas frequentes</h2>
-      <details><summary>Para quem é o Pilar? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Para quem anuncia as mesmas peças em mais de um marketplace, especialmente brechós, lojas de colecionáveis e vendedores com poucas unidades de cada produto.</p></details>
-      <details><summary>Quais canais estarão disponíveis? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>As primeiras integrações previstas são Mercado Livre, Amazon e Enjoei.</p></details>
-      <details><summary>E se eu tiver várias unidades? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Se você tem três peças e vende uma, o saldo passa para duas em todos os canais. A pausa só acontece quando a última unidade é vendida.</p></details>
-      <details><summary>Como funciona a lista de espera? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Deixe seu e-mail para receber o aviso de abertura. Os primeiros inscritos terão prioridade no teste fechado e poderão sugerir melhorias.</p></details>
+      <details><summary>Para quem é o Pilar? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>O Pilar é para quem anuncia a mesma peça em mais de um canal. Um brechó, por exemplo, pode anunciar a mesma jaqueta no Enjoei e no Mercado Livre.</p></details>
+      <details><summary>O Pilar já pausa os anúncios? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Ainda não. Hoje você cadastra as peças e registra as vendas do Enjoei manualmente. Estamos desenvolvendo a sincronização entre Mercado Livre, Amazon e Enjoei.</p></details>
+      <details><summary>E se eu tiver mais de uma unidade? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Se você tiver três jaquetas iguais e vender uma, o Pilar vai mostrar duas disponíveis nos três canais. Os anúncios vão continuar ativos até você vender a última.</p></details>
+      <details><summary>Como funciona a lista de espera? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Os primeiros inscritos terão prioridade no teste fechado. Quem participar poderá sugerir melhorias.</p></details>
     </section>
   </div>
 
   <section id="lista">
     <div class="wrap">
       <h2>Entre na lista de espera</h2>
-      <p>Receba o convite para testar o Pilar assim que o acesso abrir.</p>
+      <p>Avisaremos por e-mail quando o teste do Pilar começar.</p>
       <form method="post" class="waitlist" data-origem="final" aria-label="Lista de espera no final da página">
         <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
         <label><svg aria-hidden="true" class="icon"><use href="#Mail"/></svg><input type="email" name="email" aria-label="Seu e-mail" placeholder="Seu e-mail" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" title="Inclua o domínio completo, como exemplo.com"></label>
