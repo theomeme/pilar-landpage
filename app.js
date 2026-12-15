@@ -43,14 +43,14 @@ nav.addEventListener('keydown', e => {
 const simulate = document.querySelector('.simulate');
 simulate.addEventListener('click', () => {
   const sold = document.querySelector('.demo').classList.toggle('sold');
-  document.querySelector('#balance').textContent = sold ? '0 un.' : '1 un.';
+  document.querySelector('#balance').textContent = sold ? '0 peças' : '1 peça';
   document.querySelectorAll('.channels span').forEach((status, index) => {
     status.textContent = sold ? (index === 0 ? 'Vendido' : 'Pausado') : 'Ativo';
   });
   simulate.querySelector('span').textContent = sold ? 'Reiniciar simulação' : 'Simular venda';
   simulate.nextElementSibling.textContent = sold
-    ? 'Estoque zerado. Anúncios pausados na Amazon e no Enjoei.'
-    : 'Exemplo de venda no Mercado Livre.';
+    ? 'Você vendeu a jaqueta. O Pilar pausou os anúncios na Amazon e no Enjoei.'
+    : 'Esta simulação não altera anúncios reais.';
 });
 
 document.querySelectorAll('.waitlist').forEach(form => {
@@ -65,7 +65,7 @@ document.querySelectorAll('.waitlist').forEach(form => {
     status.textContent = '';
     status.classList.remove('error');
     if (!LISTA_DE_ESPERA_URL) {
-      status.textContent = 'Demonstração. Nenhum e-mail foi enviado.';
+      status.textContent = 'O formulário está em modo de teste. Seu e-mail não foi enviado.';
       return;
     }
     button.disabled = true;
@@ -83,13 +83,13 @@ document.querySelectorAll('.waitlist').forEach(form => {
         })
       });
       form.hidden = true;
-      status.textContent = 'Cadastro enviado! Avisaremos por e-mail quando o acesso abrir.';
+      status.textContent = 'Cadastro enviado. Vamos avisar por e-mail quando o teste começar.';
     } catch {
       button.disabled = false;
       label.textContent = original;
       form.elements.email.readOnly = false;
       status.classList.add('error');
-      status.textContent = 'Não foi possível enviar. Confira a conexão e tente de novo.';
+      status.textContent = 'Não conseguimos enviar seu cadastro. Confira sua conexão e tente de novo.';
     }
   });
 });
