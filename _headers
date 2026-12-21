@@ -1,0 +1,12 @@
+# Cloudflare Pages lê este arquivo na raiz publicada (sem etapa de build).
+# Fontes, estilos e scripts vêm do próprio domínio (ARQ-002).
+# A lista de espera faz POST em script.google.com, que redireciona para
+# script.googleusercontent.com.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-eYrG16B3VFwpChcwakN5mQABvprPHv/BPjIUAXFZd84='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com
