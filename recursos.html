@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos | Pilar</title>
+  <meta name="description" content="Guia de primeiros passos do Pilar, do primeiro acesso à primeira venda, e respostas para as dúvidas mais comuns.">
+  <link rel="icon" href="assets/pilar.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('tema');
+      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+  <symbol id="Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+  <symbol id="Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <nav class="wrap" aria-label="Principal">
+    <a class="brand" href="index.html"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a>
+    <div class="links" id="links">
+      <details class="menu">
+        <summary>Produto <svg aria-hidden="true" class="icon"><use href="#ChevronDown"/></svg></summary>
+        <div class="opcoes">
+          <a href="produto.html#estoque"><b>Estoque</b> <span>Catálogo, quantidade e valor</span></a>
+          <a href="produto.html#canais"><b>Canais de venda</b> <span>Mercado Livre, Enjoei e Amazon</span></a>
+          <a href="produto.html#avisos"><b>Avisos de pausa</b> <span>O que tirar do ar quando a peça sai</span></a>
+          <a href="produto.html#em-breve"><b>Em desenvolvimento</b> <span>Pausa automática e repasses</span></a>
+        </div>
+      </details>
+      <a href="precos.html">Preços</a>
+      <details class="menu">
+        <summary aria-current="true">Recursos <svg aria-hidden="true" class="icon"><use href="#ChevronDown"/></svg></summary>
+        <div class="opcoes">
+          <a href="recursos.html#primeiros-passos"><b>Primeiros passos</b> <span>Do cadastro à primeira venda</span></a>
+          <a href="recursos.html#duvidas"><b>Dúvidas frequentes</b> <span>Contas, canais e estoque</span></a>
+          <a href="index.html#lista"><b>Novidades por e-mail</b> <span>Saiba quando a pausa automática chegar</span></a>
+        </div>
+      </details>
+      <a class="entrar" href="https://pilar-app.vercel.app/login">Entrar</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="theme" aria-label="Ativar tema escuro"><svg aria-hidden="true" class="icon"><use href="#Moon"/></svg><svg aria-hidden="true" class="icon"><use href="#Sun"/></svg></button>
+      <a class="entrar" href="https://pilar-app.vercel.app/login">Entrar</a>
+      <a class="btn" href="https://pilar-app.vercel.app/login">Testar grátis</a>
+      <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true" class="icon"><use href="#Menu"/></svg><svg aria-hidden="true" class="icon"><use href="#X"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <section class="abertura">
+    <div class="wrap">
+      <h1>Comece a usar <em>o Pilar</em></h1>
+      <p class="lead">Um guia curto, do primeiro acesso à primeira venda, e as respostas para as dúvidas mais comuns.</p>
+      <div class="acoes">
+        <a class="btn" href="#primeiros-passos">Primeiros passos</a>
+        <a class="btn suave" href="#duvidas">Dúvidas frequentes</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="primeiros-passos" class="faixa">
+    <div class="wrap split lado">
+      <div class="preso">
+        <h2>Primeiros passos</h2>
+        <p class="desc">São cinco passos. Os dois primeiros já deixam o catálogo pronto.</p>
+        <a class="btn" href="https://pilar-app.vercel.app/login">Testar grátis</a>
+      </div>
+      <ol class="passos">
+        <li><h3>Entre com seu e-mail</h3><p>O Pilar manda um e-mail com um link e um código. Use um dos dois para entrar. Não há senha para criar.</p></li>
+        <li><h3>Traga suas peças</h3><p>Em <b>Canais</b>, conecte o Mercado Livre e toque em <b>Importar anúncios</b>. Se preferir, cadastre uma por uma em <b>Nova peça</b>.</p></li>
+        <li><h3>Cole os links do Enjoei</h3><p>Abra a peça e cole o link do anúncio. Assim o Pilar sabe que ela também está à venda lá.</p></li>
+        <li><h3>Registre a venda</h3><p>Vendeu no Enjoei? Abra a peça e toque em <b>Vendi no Enjoei</b>. O estoque baixa na hora.</p></li>
+        <li><h3>Pause o que continua no ar</h3><p>Se era a última unidade, o sino mostra os anúncios que ainda estão ativos. Abra cada um, pause e toque em <b>Já pausei</b>.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="duvidas" class="duvidas faixa clara">
+    <div class="wrap split">
+      <h2>Dúvidas frequentes</h2>
+      <div>
+        <details><summary>Para quem é o Pilar? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>O Pilar é para quem anuncia a mesma peça em mais de um canal. Um brechó, por exemplo, pode anunciar a mesma jaqueta no Enjoei e no Mercado Livre.</p></details>
+        <details><summary>O Pilar já pausa os anúncios? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Ainda não. Hoje o Pilar avisa quais anúncios precisam sair do ar, e você pausa. Estamos desenvolvendo a pausa automática.</p></details>
+        <details><summary>As vendas do Mercado Livre baixam o estoque sozinhas? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Ainda não. Por enquanto, quando vender por lá, ajuste a quantidade da peça no Pilar. A baixa automática está em desenvolvimento.</p></details>
+        <details><summary>Preciso passar a senha do Mercado Livre? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Não. Você autoriza o Pilar na página do próprio Mercado Livre e pode desconectar a conta quando quiser.</p></details>
+        <details><summary>Por que o Enjoei é manual? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>O Enjoei não oferece uma conexão pública para outros aplicativos. Por isso, você cola o link do anúncio e registra a venda no Pilar.</p></details>
+        <details><summary>E a Amazon? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Ainda não conecta. Está entre os próximos passos.</p></details>
+        <details><summary>E se eu tiver mais de uma unidade? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>A quantidade fica na peça. Se você tiver três jaquetas iguais e vender uma, restam duas e os anúncios continuam ativos até a última sair.</p></details>
+        <details><summary>Importei os anúncios e uma peça ficou repetida. E agora? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Abra a peça importada e toque em <b>É a mesma peça que…</b>. Depois escolha a que você já tinha cadastrado. Fica uma peça só, com um estoque e os anúncios das duas.</p></details>
+        <details><summary>Quanto custa? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Hoje, nada. No lançamento, o plano grátis deve cobrir até 20 peças. <a href="precos.html">Veja os preços previstos</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="wrap">
+      <h2>Cadastre a primeira peça hoje</h2>
+      <p>É grátis para testar, e você entra só com o e-mail.</p>
+      <a class="btn" href="https://pilar-app.vercel.app/login">Testar grátis</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a>
+      <p>Controle de estoque para quem vende peças únicas em mais de um canal.</p>
+    </div>
+    <div>
+      <h2>Produto</h2>
+      <a href="produto.html#estoque">Estoque</a>
+      <a href="produto.html#canais">Canais de venda</a>
+      <a href="produto.html#avisos">Avisos de pausa</a>
+      <a href="produto.html#em-breve">Em desenvolvimento</a>
+      <a href="precos.html">Preços</a>
+    </div>
+    <div>
+      <h2>Recursos</h2>
+      <a href="recursos.html#primeiros-passos">Primeiros passos</a>
+      <a href="recursos.html#duvidas">Dúvidas frequentes</a>
+      <a href="index.html#lista">Novidades por e-mail</a>
+    </div>
+    <div>
+      <h2>Conta</h2>
+      <a href="https://pilar-app.vercel.app/login">Entrar</a>
+      <a href="https://pilar-app.vercel.app/login">Testar grátis</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
