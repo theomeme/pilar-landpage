@@ -42,6 +42,7 @@
 }
 
 :root {
+  --topo: 76px;
   --paper: #fbfbff;
   --wash: #eeeffb;
   --sky: 240 241 255;
@@ -55,8 +56,22 @@
   --hover: #484a8b;
   --quiet: #5a5e80;
   --success: #186249;
+  --alert: #8a4708;
   --error: #9b2d42;
   --shadow: 0 8px 30px #1b25551a;
+  /* Cena da jaqueta: pedra do arco, vão aberto, porta de enrolar e jeans. */
+  --pedra: #dfe2f7;
+  --pedra-luz: #eff0fd;
+  --risco: #a9aedb;
+  --vao: #fdfdff;
+  --lamina: #bcc1e6;
+  --lamina-sombra: #9aa0cf;
+  --jeans: #4f64af;
+  --jeans-luz: #93a5e4;
+  --jeans-barra: #43569d;
+  --vinco: #2b3776;
+  --forro: #28316a;
+  --fio: #e3a755;
   --display: "Newsreader", Georgia, serif;
   --mono: "IBM Plex Mono", monospace;
   color-scheme: light;
@@ -75,17 +90,37 @@
   --hover: #e9eaff;
   --quiet: #b1b6dc;
   --success: #93e7c4;
+  --alert: #ffcb8a;
   --error: #ffb1bf;
+  --pedra: #272b58;
+  --pedra-luz: #31366b;
+  --risco: #525897;
+  --vao: #12142f;
+  --lamina: #41478a;
+  --lamina-sombra: #30356e;
+  --jeans: #6c82d2;
+  --jeans-luz: #b0bef5;
+  --jeans-barra: #5b70bf;
+  --vinco: #2f3b7c;
+  --forro: #1d2453;
+  --fio: #f0bd74;
   color-scheme: dark;
 }
 * { box-sizing: border-box }
+html { scroll-padding-top: var(--topo) }
+details { scroll-margin-top: 24px }
 body { margin: 0; font: 16px/1.55 "IBM Plex Sans", sans-serif; color: var(--ink); background: var(--paper) }
 a { color: inherit; text-decoration: none }
 button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
 button, summary { cursor: pointer }
-h1, h2, h3, ol, p, dl, dd { margin: 0 }
-h1, h2 { font: 400 clamp(44px, 4.6vw, 68px)/1.03 var(--display); letter-spacing: -.033em }
+summary { list-style: none; display: flex; align-items: center; font-weight: 500 }
+summary::-webkit-details-marker { display: none }
+h1, h2, h3, ol, ul, p, dl, dd, figure { margin: 0 }
+ol, ul { list-style: none; padding: 0 }
+h1, h2 { font: 400 clamp(44px, 4.6vw, 68px)/1.03 var(--display); letter-spacing: -.033em; text-wrap: balance }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.3 }
 em { color: var(--accent) }
+main:focus { outline: none }
 .wrap { width: min(84%, 1240px); margin-inline: auto }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
@@ -95,10 +130,53 @@ em { color: var(--accent) }
 .btn { border-radius: 100px; color: var(--button-text); background: var(--button); padding: 0 24px; min-height: 50px; white-space: nowrap }
 .btn:hover { background: var(--hover) }
 .btn:disabled { cursor: wait; opacity: .7 }
-.text-link:hover, .links a:hover, summary:hover { color: var(--accent) }
+.btn.suave { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--border) }
+.btn.suave:hover { background: var(--wash) }
+.text-link { border-bottom: 1px solid; padding-bottom: 4px }
+.text-link:hover, summary:hover, .links > a:hover, .entrar:hover, footer a:hover { color: var(--accent) }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px }
+
+/* Cabeçalho: fica preso no topo e só ganha fundo depois que a página rola. */
+.topo {
+  position: sticky; top: 0; z-index: 5; height: var(--topo); margin-bottom: calc(-1 * var(--topo));
+  background: color-mix(in srgb, var(--paper) 95%, transparent); backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.topo.no-alto { background: none; backdrop-filter: none }
+nav { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 100% }
+.links, .actions, .brand { display: flex; align-items: center }
+.brand { justify-self: start; font: 400 38px/1 var(--display); letter-spacing: -.04em; gap: 11px; padding-top: 8px; -webkit-text-stroke: 1px }
+.brand img { margin-top: -8px }
+[data-theme=dark] .brand img { filter: brightness(0) invert(1) }
+.links { gap: clamp(4px, 1vw, 16px); font-size: 15px; font-weight: 500 }
+.links > a, .links summary { padding: 10px 14px }
+.links [aria-current] { color: var(--accent) }
+.links .entrar { display: none }
+.menu { position: relative }
+.menu summary { gap: 6px }
+.menu summary .icon { width: 16px; height: 16px; stroke-width: 2 }
+.menu[open] summary .icon { transform: rotate(180deg) }
+.opcoes {
+  position: absolute; top: calc(100% + 10px); left: 50%; translate: -50%; width: 312px; padding: 8px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+}
+/* Cobre o espaço entre o item e a lista, para o mouse não sair do menu no caminho. */
+.opcoes::before { content: ""; position: absolute; inset: -12px 0 100% }
+.opcoes a { display: grid; padding: 11px 14px; border-radius: 11px; line-height: 1.4 }
+.opcoes a:hover { background: var(--wash) }
+.opcoes b { font-weight: 600 }
+.opcoes span { font-size: 14px; font-weight: 400; color: var(--quiet) }
+.actions { justify-self: end; gap: 10px }
+.actions button { width: 42px; height: 42px; place-items: center; border-radius: 50% }
+.actions .entrar { padding: 10px 14px; font-size: 15px; font-weight: 500 }
+.actions .btn { min-height: 44px; font-size: 15px; padding-inline: 21px }
+.theme { display: grid }
+.theme:hover, .toggle:hover { background: var(--wash) }
+.toggle, .theme .icon:last-child, [data-theme=dark] .theme .icon:first-child { display: none }
+[data-theme=dark] .theme .icon:last-child { display: block }
 
 /* A névoa mantém o texto legível sem esconder a gravura. */
-.hero { position: relative; isolation: isolate; background: rgb(var(--sky)) }
+.hero { position: relative; isolation: isolate; background: rgb(var(--sky)); padding-top: var(--topo) }
 .landscape, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; object-position: 52% 50% }
 .hero::before {
   content: ""; z-index: -1;
@@ -106,39 +184,27 @@ em { color: var(--accent) }
               linear-gradient(rgb(var(--sky) / .8), transparent 25%);
 }
 [data-theme=dark] .landscape { filter: brightness(.54) saturate(1.4) }
-[data-theme=dark] .brand img { filter: brightness(0) invert(1) }
-nav, .links, .actions, .brand, footer .wrap { display: flex; align-items: center }
-nav { position: relative; justify-content: space-between; height: 90px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) }
-.brand { font: 400 40px/1 var(--display); letter-spacing: -.04em; gap: 11px; padding-top: 8px; -webkit-text-stroke: 1px }
-.brand img { margin-top: -8px }
-.links { gap: clamp(22px, 3vw, 48px); font-size: 15px; font-weight: 500; margin-left: 6% }
-.actions { gap: 20px }
-.actions button { width: 42px; height: 42px; place-items: center; border-radius: 50% }
-.theme { display: grid; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent) }
-.theme:hover, .toggle:hover { background: var(--wash) }
-.toggle, .theme .icon:last-child, [data-theme=dark] .theme .icon:first-child { display: none }
-[data-theme=dark] .theme .icon:last-child { display: block }
-.actions .btn { min-height: 44px; font-size: 15px; padding-inline: 21px; gap: 12px }
-.actions .btn .icon { width: 17px }
-
-.intro { padding-block: clamp(65px, 6.1vw, 104px) clamp(74px, 6.6vw, 118px); width: 53% }
-.label { font: 500 12px/1.5 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .13em; margin-bottom: 28px; display: flex; align-items: center; gap: 14px }
-.label::before { content: ""; background: currentColor; width: 32px; height: 1px }
-.open { margin-left: 5px; margin-bottom: 34px }
-.open::before { width: 8px; height: 8px; border-radius: 100%; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 14%, transparent) }
-h1 { font-size: clamp(58px, 6.35vw, 94px); line-height: .94; white-space: nowrap; letter-spacing: -.04em; margin-left: -.035em }
+.intro { padding-block: clamp(56px, 5.4vw, 92px) clamp(74px, 6.6vw, 118px); width: 53% }
+.novidade {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px; padding: 5px 16px 5px 5px;
+  border: 1px solid var(--border); border-radius: 100px; background: var(--card); font-size: 14px; font-weight: 500;
+}
+.novidade b { padding: 3px 11px; border-radius: 100px; background: var(--wash); color: var(--accent); font-weight: 600 }
+.novidade:hover { border-color: var(--accent) }
+h1 { font-size: clamp(58px, 6.35vw, 94px); line-height: .94; letter-spacing: -.04em; margin-left: -.035em }
 h1 em { letter-spacing: -.03em }
-.lead { font-size: clamp(18px, 1.38vw, 21px); line-height: 1.52; color: var(--body); max-width: 25em; margin: 21px 0 32px }
+.hero h1 { white-space: nowrap }
+.lead { font-size: clamp(18px, 1.38vw, 21px); line-height: 1.52; color: var(--body); max-width: 25em; margin: 21px 0 32px; text-wrap: pretty }
+.fine { display: flex; align-items: center; gap: 7px; margin: 15px 0 0 6px; font-size: 14px; color: var(--quiet) }
+.fine .icon { width: 16px; height: 16px; stroke-width: 2 }
+
 .waitlist { width: min(100%, 494px); border-radius: 60px; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--border); padding: 6px }
 .waitlist:not([hidden]) { display: flex }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0 }
-.waitlist label, .fine { display: flex; align-items: center; gap: 11px; color: var(--quiet) }
-.waitlist label { flex: 1; min-width: 0; padding-left: 16px }
+.waitlist label { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; padding-left: 16px; color: var(--quiet) }
 .waitlist input[type=email] { min-width: 0; width: 100%; height: 48px; outline: none }
 .waitlist input::placeholder { color: var(--quiet); opacity: 1 }
 .waitlist:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px }
-.fine { margin: 15px 0 0 6px; font-size: 14px; gap: 7px }
-.fine .icon { width: 16px; height: 16px; stroke-width: 2 }
 .waitlist + p:not(:empty) { margin-top: 16px; font-weight: 600; color: var(--success) }
 .waitlist + p.error { color: var(--error) }
 .waitlist[hidden] ~ .fine { display: none }
@@ -152,62 +218,180 @@ h1 em { letter-spacing: -.03em }
 .features p { margin-top: 6px; font-size: clamp(14px, 1.1vw, 16px); color: #d0d2ef }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8% }
-.split, #painel, #lista { padding-block: clamp(76px, 8.5vw, 134px) }
-ol { list-style: none; padding: 0; margin-top: 32px; max-width: 490px }
-li { counter-increment: step; display: flex; gap: 20px; color: var(--body); padding: 17px 0; font-size: 17px }
-li + li { border-top: 1px solid var(--border) }
-li::before { content: "0" counter(step); font: 500 14px/1.9 var(--mono); color: var(--accent) }
-.demo, .metrics > div { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: clamp(24px, 3vw, 46px) }
-.demo { box-shadow: var(--shadow) }
-.product, .channels > div, dl > div, summary { display: flex; align-items: center; justify-content: space-between }
-.product { gap: 16px; padding-bottom: 26px; border-bottom: 1px solid var(--border) }
-.product strong { margin-left: auto; font: 500 15px var(--mono); white-space: nowrap }
-h3 { font-size: 18px; font-weight: 600; line-height: 1.3 }
-.product p, .caption { font-size: 14px; color: var(--quiet) }
-.shirt { width: 56px; height: 56px; border-radius: 14px; background: var(--wash); display: grid; place-items: center; color: var(--accent) }
-.shirt .icon, .metrics .icon { width: 30px; height: 30px }
-.channels { padding-block: 14px 24px }
-.channels > div { padding: 11px 0; font-weight: 500 }
-.channels span { font-size: 14px; color: var(--success); display: flex; align-items: center; gap: 8px }
-.channels span::before, dt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor }
-.sold .channels > div + div span { color: var(--quiet) }
-.simulate { width: 100%; white-space: normal; padding: 12px }
-.caption { text-align: center; margin-top: 18px }
-#painel, #lista { background: var(--wash); text-align: center }
-#painel .label { justify-content: center }
-#painel .label::after { content: ""; height: 1px; width: 32px; background: currentColor }
-.desc, #lista p { margin: 18px auto 0; max-width: 520px; font-size: 19px; color: var(--body) }
-.metrics { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; margin-top: 50px; text-align: left }
-.metrics > div { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 2.6vw, 40px) }
-.metrics > div:first-child { background: #262951; color: #fff }
-.metrics h3 { font-size: 17px; font-weight: 500 }
+.faixa, #lista, .duvidas, .chamada { padding-block: clamp(76px, 8.5vw, 134px) }
+.desc { max-width: 520px; font-size: 19px; color: var(--body); text-wrap: pretty }
+h2 + .desc { margin-top: 20px }
+.desc + .desc { margin-top: 14px }
+.caption { font-size: 14px; color: var(--quiet) }
+
+/* Passos numerados: a cena da jaqueta e o guia de primeiros passos. */
+.passos { counter-reset: passo }
+.passos li { counter-increment: passo; position: relative; padding: 0 0 36px 62px; font-size: 17px; color: var(--body) }
+.passos li:last-child { padding-bottom: 0 }
+.passos li::before {
+  content: counter(passo); position: absolute; left: 0; top: -4px; width: 38px; height: 38px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 50%; font-weight: 600; font-size: 15px; color: var(--accent);
+}
+.passos li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--border) }
+.passos h3 { font: 400 clamp(25px, 2.1vw, 31px)/1.12 var(--display); letter-spacing: -.02em; color: var(--ink) }
+.passos p { margin-top: 9px; max-width: 34em; text-wrap: pretty }
+
+/* Cena da jaqueta. app.js escreve o avanço da rolagem nas variáveis abaixo;
+   sem ele, elas ficam em 1 e a cena aparece no estado final. */
+.venda { --curso: 1; --anuncio: 1; --vendida: 1; --fecha: 1; --balanco: 0; padding-bottom: clamp(60px, 7vw, 110px) }
+.venda-topo { padding-top: clamp(76px, 8.5vw, 134px); text-align: center }
+.venda-topo .desc { margin-inline: auto }
+.quadro { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 7%; align-items: center; padding-block: 40px }
+.venda > .caption { text-align: center }
+
+/* As medidas em cqi seguem a largura da cena, então o arco encolhe por igual. */
+.cena { container-type: inline-size; width: 100%; justify-self: end }
+.cena i { font-style: normal }
+.cena b { font-weight: 600 }
+.arco { position: relative; margin: 2.6cqi 2cqi 2.2cqi; background: var(--pedra); outline: 1px solid var(--risco) }
+.arco::before, .arco::after { content: ""; position: absolute; left: -1.6cqi; right: -1.6cqi; height: 2.4cqi; background: linear-gradient(var(--pedra-luz) 40%, var(--risco) 0 calc(40% + 1px), var(--pedra-luz) 0); outline: 1px solid var(--risco) }
+.arco::before { bottom: 100% }
+.arco::after { top: 100%; height: 1.8cqi }
+.atico { display: flex; align-items: center; justify-content: space-between; gap: 3cqi; padding: 2.4cqi 4cqi 2.2cqi }
+.atico p { display: grid }
+.atico b { font: 400 max(21px, 4.6cqi)/1.1 var(--display); letter-spacing: -.02em }
+.atico span { font-size: max(12px, 2cqi); line-height: 1.35; color: var(--body) }
+.atico .saldo { display: flex; align-items: center; gap: 1.8cqi }
+.saldo b { height: 1em; overflow: hidden; font-size: max(44px, 9.6cqi); line-height: 1; text-align: center }
+.saldo i { display: block; height: 1em; transform: translateY(calc(clamp(0, (var(--vendida) - .2) / .4, 1) * -100%)) }
+.vaos { position: relative; display: grid; grid-template-columns: 4cqi 24cqi 4cqi 32cqi 4cqi 24cqi 4cqi; padding-top: 5cqi; background: repeating-linear-gradient(transparent 0 calc(5cqi - 1px), color-mix(in srgb, var(--risco) 38%, transparent) 0 5cqi) 0 2cqi }
+.vaos::before { content: ""; position: absolute; inset: 0 0 auto; height: 2cqi; border-block: 1px solid var(--risco); background: repeating-linear-gradient(90deg, var(--risco) 0 .7cqi, var(--pedra-luz) 0 1.5cqi) }
+.vao { display: contents }
+.coluna { position: relative; grid-row: 1 / span 2; margin-top: -3cqi; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--risco) 70%, transparent) 0 1px, transparent 0 1cqi), var(--pedra-luz) }
+.coluna::before, .coluna::after { content: ""; position: absolute; left: -.7cqi; right: -.7cqi; height: 1.7cqi; background: var(--pedra-luz); outline: 1px solid var(--risco) }
+.coluna::after { bottom: 0; height: 2.4cqi }
+.nicho {
+  --t: 20.6cqi; --varal: 7.6cqi; position: relative; align-self: end; height: 35cqi; margin-inline: 2cqi; overflow: hidden;
+  border-radius: 50cqi 50cqi 0 0; background: linear-gradient(var(--wash), var(--vao) 60%);
+  box-shadow: 0 0 0 1px var(--risco), 0 0 0 .8cqi var(--pedra-luz), 0 0 0 calc(.8cqi + 1px) var(--risco), 0 0 0 1.5cqi var(--pedra), 0 0 0 calc(1.5cqi + 1px) var(--risco);
+}
+.centro .nicho { --t: 29cqi; --varal: 10cqi; height: 44cqi }
+.nicho::before { content: ""; position: absolute; left: 0; right: 0; top: var(--varal); height: max(2px, .4cqi); background: var(--risco) }
+.nicho svg { position: absolute; left: calc(50% - var(--t) / 2); top: calc(var(--varal) - var(--t) * .062); width: var(--t); height: var(--t); transform-origin: 50% 6.2%; rotate: calc(var(--balanco) * 1deg) }
+.vao p { grid-row: 2; display: grid; justify-items: center; align-content: center; padding: 1.5cqi 0 1.7cqi; background: var(--pedra-luz); border-top: 1px solid var(--risco); position: relative; font-size: max(13px, 2.3cqi); line-height: 1.35; white-space: nowrap }
+.estado i { display: none; align-items: center; gap: .45em; font-size: max(12px, 2cqi); font-weight: 500 }
+.estado i::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: currentColor }
+.estado .ativo { color: var(--success) }
+.estado .alerta { color: var(--alert) }
+.estado .vendido { color: var(--accent) }
+.estado .pausado { color: var(--quiet) }
+[data-passo="1"] .ativo, [data-passo="2"] :is(.alerta, .vendido), [data-passo="3"] :is(.pausado, .vendido) { display: flex }
+
+.gancho { fill: none; stroke: var(--quiet); stroke-width: 3.5; stroke-linecap: round }
+.madeira { fill: #c9a27a; stroke: #8d6a49; stroke-width: 1.5 }
+.tecido, .aba { fill: var(--jeans) }
+.barra { fill: var(--jeans-barra) }
+.forro { fill: var(--forro) }
+.etiqueta { fill: #f7ecd9 }
+.luz { stop-color: var(--jeans-luz); stop-opacity: .55 }
+.luz.fim { stop-opacity: 0 }
+.tecido, .barra, .aba, .vinco { stroke: var(--vinco); stroke-width: 1.3; stroke-linejoin: round }
+.vinco { fill: none }
+.fio { fill: none; stroke: var(--fio); stroke-width: 1.1; stroke-dasharray: 3.2 1.9 }
+.botao { fill: var(--fio); stroke: var(--vinco); stroke-width: .8 }
+.contorno { fill: none; stroke: var(--quiet); stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round }
+
+/* 1. Os anúncios descem para os vãos dos lados. */
+.vao:not(.centro) :is(.cabide, .peca) { transform: translateY(calc((var(--anuncio) - 1) * 36cqi)) }
+/* 2. A peça do meio é vendida e sai; nos lados sobra só o contorno do anúncio.
+   Com a cena parada ela fica, para a etiqueta "Vendida" fazer sentido. */
+.animada .centro .peca, .animada .tag { transform: translateY(calc(clamp(0, (var(--vendida) - .45) / .55, 1) * 46cqi)) }
+.vao:not(.centro) .peca { opacity: calc(1 - clamp(0, (var(--vendida) - .55) / .45, 1)) }
+.contorno { opacity: clamp(0, (var(--vendida) - .55) / .45, 1) }
+.tag {
+  position: absolute; right: 5%; top: 24cqi; padding: .8cqi 1.6cqi; border-radius: .6cqi; background: var(--fio); color: #2b1c05;
+  font-size: max(12px, 2.3cqi); font-weight: 600; line-height: 1.3; rotate: calc(8deg + var(--balanco) * 2deg); opacity: clamp(0, var(--vendida) / .2, 1);
+}
+/* 3. As portas dos lados descem. */
+.porta {
+  position: absolute; inset: 0; transform: translateY(calc((var(--fecha) - 1) * 101%));
+  background: repeating-linear-gradient(var(--lamina) 0 1.7cqi, var(--lamina-sombra) 0 2.1cqi); border-bottom: 1.6cqi solid var(--lamina-sombra);
+}
+.porta::before { content: ""; position: absolute; left: calc(50% - 2.8cqi); top: 46%; width: 5.6cqi; height: 6.4cqi; background: linear-gradient(90deg, var(--ink) 0 36%, transparent 0 64%, var(--ink) 0); opacity: .82 }
+
+.tela img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow) }
+.tela .escuro, [data-theme=dark] .tela .claro { display: none }
+[data-theme=dark] .tela .escuro { display: block }
+.tela figcaption { margin-top: 14px; font-size: 14px; text-align: center; color: var(--quiet) }
+
+#lista { background: var(--wash) }
+#lista .waitlist { margin-top: 30px }
+
+.duvidas .split { grid-template-columns: 4fr 7fr; align-items: start }
+.duvidas .text-link { margin-top: 28px }
+.duvidas details { border-top: 1px solid var(--border) }
+.duvidas details:last-child { border-bottom: 1px solid var(--border) }
+.duvidas summary { justify-content: space-between; gap: 12px; padding: 20px 0; font-size: 18px }
+.duvidas details[open] .icon { transform: rotate(45deg) }
+.duvidas details p { padding-bottom: 24px; color: var(--body); max-width: 42em; text-wrap: pretty }
+.duvidas p a { text-decoration: underline; text-underline-offset: 3px }
+
+/* Produto, Preços e Recursos. */
+.abertura { background: rgb(var(--sky)); padding-block: calc(var(--topo) + clamp(56px, 6vw, 96px)) clamp(56px, 6vw, 96px) }
+.abertura h1 { font-size: clamp(46px, 5.4vw, 80px); line-height: .98 }
+.abertura .split { align-items: end; grid-template-columns: 7fr 5fr }
+.abertura .split .lead { margin-top: 0 }
+.clara { background: var(--wash) }
+.lado { align-items: start; grid-template-columns: 5fr 7fr }
+.lado .btn, .lado .text-link { margin-top: 28px }
+.preso { position: sticky; top: calc(var(--topo) + 40px) }
+/* A tela do painel continua para baixo e a seção corta a sobra. */
+.abertura:has(.recorte) { padding-bottom: 0 }
+.recorte { margin-top: clamp(40px, 4.5vw, 68px); height: clamp(280px, 44vw, 620px); overflow: hidden; border-radius: 18px 18px 0 0; box-shadow: var(--shadow) }
+.recorte img { border-radius: 18px 18px 0 0; box-shadow: none }
+.legenda { padding-top: 16px; text-align: center }
+.pontos, .proximos, .lista-ok { border-bottom: 1px solid var(--border) }
+.pontos > div, .proximos li, .lista-ok li { padding-block: 22px; border-top: 1px solid var(--border) }
+.pontos dt { font-size: 19px; font-weight: 600 }
+.pontos dd { margin-top: 5px; color: var(--body); max-width: 38em; text-wrap: pretty }
+.proximos li, .lista-ok li { font-size: 18px; padding-block: 18px }
+.lista-ok li { display: flex; align-items: center; gap: 14px }
+.lista-ok .icon { color: var(--success); stroke-width: 2.2 }
+.canais { width: 100%; margin-top: 44px; border-collapse: collapse; text-align: left }
+.canais th, .canais td { padding: 24px 32px 24px 0; vertical-align: top; border-top: 1px solid var(--border) }
+.canais thead th { padding-block: 0 14px; border: 0; font-size: 14px; font-weight: 500; color: var(--quiet) }
+.canais tbody th { width: 27%; font: 400 29px/1.15 var(--display); letter-spacing: -.02em }
+.canais td { width: 36.5%; font-size: 17px; color: var(--body) }
+.canais b, .passos b, .duvidas b { font-weight: 600; color: var(--ink) }
+.previa { margin-top: clamp(56px, 6vw, 88px); font-weight: 500; color: var(--quiet) }
+.metrics { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; margin-top: 20px }
+.metrics > div { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 2.6vw, 40px); background: var(--card); border: 1px solid var(--border); border-radius: 22px }
+.metrics > div:first-child, .planos article:first-child { background: #262951; color: #fff }
+.metrics h4 { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.3 }
 .metrics strong { font: 400 clamp(36px, 3.6vw, 54px)/1 var(--display); letter-spacing: -.04em; margin: 18px 0 6px }
 .metrics p { color: var(--quiet) }
-.metrics .icon { color: var(--accent); margin-bottom: 34px }
 .bar { display: flex; height: 8px; border-radius: 8px; overflow: hidden; margin: 12px 0 16px }
-.bar, dt::before { background: #d0d5ff }
-.bar span:first-child, dl div:first-child dt::before { background: #9b95fb }
-.bar span + span, dl div:nth-child(2) dt::before { background: #7ed3c4 }
-dl > div { font-size: 15px; margin-top: 5px }
-dt { display: flex; align-items: center; gap: 10px }
-.info { align-items: start }
-.info section { scroll-margin: 60px }
-.info p { text-align: left; margin-inline: 0 }
-.info b { white-space: nowrap }
-.info a { margin-top: 32px; border-bottom: 1px solid; padding-bottom: 4px }
-#duvidas h2 { font-size: clamp(36px, 3.1vw, 48px); margin-bottom: 30px }
-details { border-top: 1px solid var(--border) }
-details:last-child { border-bottom: 1px solid var(--border) }
-summary { list-style: none; padding: 20px 0; gap: 12px; font-size: 18px; font-weight: 500 }
-summary::-webkit-details-marker { display: none }
-details[open] .icon { transform: rotate(45deg) }
-details p { padding-bottom: 24px; color: var(--body) }
-#lista { background: linear-gradient(rgb(var(--sky) / .88), rgb(var(--sky) / .92)), url("assets/arco.jpg") center 56% / cover }
-#painel h2, #lista h2, #lista p { text-wrap: balance }
-#lista .waitlist { margin: 32px auto 0 }
-#lista .waitlist + p:not(:empty) { color: var(--ink); margin-inline: auto }
-footer .wrap { justify-content: space-between; padding-block: 32px }
-footer .text-link { font-size: 14px }
+.metrics dl > div, .metrics dt { display: flex; align-items: center }
+.metrics dl > div { justify-content: space-between; font-size: 15px; margin-top: 5px }
+.metrics dt { gap: 10px }
+.metrics dt::before { content: ""; width: 8px; height: 8px; border-radius: 50% }
+.bar, .metrics dt::before { background: #d0d5ff }
+.bar span:first-child, .metrics dl div:first-child dt::before { background: #9b95fb }
+.bar span + span, .metrics dl div:nth-child(2) dt::before { background: #7ed3c4 }
+.planos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 48px 0 20px }
+.planos article { display: grid; justify-items: start; padding: clamp(26px, 3.2vw, 48px); background: var(--card); border: 1px solid var(--border); border-radius: 22px }
+.planos h2 { font: 500 19px/1.3 "IBM Plex Sans", sans-serif; letter-spacing: -.01em }
+.planos .preco { margin: 26px 0 8px; font: 400 clamp(42px, 4.8vw, 72px)/1 var(--display); letter-spacing: -.04em }
+.planos p { color: var(--quiet) }
+.planos .preco { color: inherit }
+.planos article:first-child p:not(.preco) { color: #d0d2ef }
+.planos .btn { margin-top: 32px }
+.planos article:first-child .btn { background: #fff; color: #242653 }
+.planos article:first-child .btn:hover { background: #dfe0ff }
+
+.chamada { text-align: center; background: linear-gradient(rgb(var(--sky) / .88), rgb(var(--sky) / .92)), url("assets/arco.jpg") center 56% / cover }
+.chamada p { margin: 18px auto 30px; font-size: 19px; color: var(--body) }
+
+footer { border-top: 1px solid var(--border); font-size: 15px }
+footer .wrap { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 40px; padding-block: 56px 64px }
+footer p { margin-top: 14px; max-width: 24em; color: var(--quiet) }
+footer h2 { font: 600 15px/1.5 "IBM Plex Sans", sans-serif; letter-spacing: 0; margin-bottom: 8px }
+footer .wrap > div > a:not(.brand) { display: block; width: fit-content; padding: 5px 0; color: var(--body) }
 
 @media (min-width: 1600px) {
   /* Mantém o topo do arco abaixo da navegação em telas largas. */
@@ -215,99 +399,138 @@ footer .text-link { font-size: 14px }
 }
 @media (max-width: 1160px) {
   .wrap { width: 90% }
-  .links { margin-left: 0 }
   .intro { width: 51% }
   .lead { max-width: 23em }
-  .actions { gap: 12px }
   .features .wrap > div + div { padding-left: 2.5vw }
   .features .icon { width: 28px }
   .split { gap: 5% }
-  .metrics { gap: 12px }
 }
 @media (max-width: 960px) {
-  .links { display: none }
+  nav { grid-template-columns: 1fr auto }
   .toggle { display: grid }
   .toggle .icon:last-child, .expanded .toggle .icon:first-child { display: none }
   .expanded .toggle .icon:last-child { display: block }
+  .links { display: none }
   .expanded .links {
-    position: absolute; top: 90%; right: 0; z-index: 1; display: grid; gap: 0;
-    padding: 12px; background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; box-shadow: var(--shadow);
+    position: absolute; top: calc(100% + 8px); inset-inline: 0; display: grid; gap: 0; padding: 8px;
+    max-height: calc(100dvh - var(--topo) - 24px); overflow: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); font-size: 16px;
   }
-  .links a { padding: 12px 32px 12px 14px }
+  .links > a, .links summary { padding: 14px }
+  .links .entrar { display: block; border-top: 1px solid var(--border) }
+  .actions .entrar { display: none }
+  .menu summary { justify-content: space-between }
+  .opcoes { position: static; translate: none; width: auto; padding: 0 0 8px; border: 0; box-shadow: none }
+  .opcoes::before { display: none }
   .intro { width: 55% }
   .landscape { object-position: 60% center }
-  .intro .btn { padding-inline: 16px; gap: 8px }
-  .lead { max-width: 21em; text-wrap: pretty }
+  .intro .btn { padding-inline: 20px }
+  .lead { max-width: 21em }
   .features .wrap > div { flex-direction: column; align-items: start; width: 32%; gap: 10px }
   .features .wrap { padding-block: 32px }
   .hero::before { background: linear-gradient(90deg, rgb(var(--sky) / .98) 0%, rgb(var(--sky) / .9) 38%, transparent 73%), linear-gradient(rgb(var(--sky) / .88), transparent 25%) }
-  .product { gap: 10px }
-  .shirt { width: 40px; height: 40px }
-  h3, .metrics h3 { font-size: 16px }
-  .metrics { grid-template-columns: 1fr 1fr }
-  .metrics > div:first-child { grid-row: span 2 }
-  .metrics .icon { display: none }
+  h3 { font-size: 16px }
 }
 @media (max-width: 760px) {
-  nav { height: 74px }
+  :root { --topo: 66px }
   .brand { font-size: 34px; gap: 8px }
   .brand img { width: 27px; height: 29px }
-  .actions { gap: 8px }
-  .actions .btn { padding: 0 15px; min-height: 40px; font-size: 14px; gap: 6px }
-  .actions button { width: 36px; height: 40px }
-  .theme { border: 0 }
-  .intro { width: 100%; text-align: center; padding: 55px 0 0 }
+  .actions { gap: 4px }
+  .actions .btn { padding: 0 16px; min-height: 40px; font-size: 14px }
+  .actions button { width: 40px; height: 44px }
+  .intro { width: 100%; text-align: center; padding: 40px 0 0 }
   .hero { padding-bottom: clamp(284px, 74vw, 416px) }
   .landscape, .hero::before { top: auto; height: clamp(314px, 87vw, 500px); object-position: 95% center }
   .hero::before { background: linear-gradient(rgb(var(--sky)) 0%, rgb(var(--sky) / .9) 12%, transparent 37%) }
   h1 { font-size: clamp(44px, 13vw, 76px); margin: 0 }
-  .open, .fine { justify-content: center; margin-left: 0 }
-  .open { font-size: 11px; margin-bottom: 26px }
+  .novidade { margin-bottom: 24px; font-size: 13px }
   .lead { margin: 18px auto 26px; max-width: 26em; font-size: 17px }
-  .waitlist { margin-inline: auto }
+  .hero .acoes, .hero .fine { justify-content: center; margin-left: 0 }
   .fine { font-size: 13px }
-  .features .wrap, .split, .metrics { display: grid; grid-template-columns: 1fr; gap: 40px }
+  .features .wrap, .split, .duvidas .split, .abertura .split, .planos, .metrics { display: grid; grid-template-columns: 1fr; gap: 40px }
+  .abertura .split { gap: 22px }
+  .planos, .metrics { gap: 14px }
+  .preso { position: static }
+  .recorte img { width: 720px; max-width: none }
+  .canais { margin-top: 28px }
+  .canais thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .canais :is(tbody, tr, th, td) { display: block; width: auto; padding: 0; border: 0 }
+  .canais tr { padding-block: 22px; border-top: 1px solid var(--border) }
+  .canais td { margin-top: 10px; font-size: 16px }
+  .canais td::before { content: attr(data-coluna) ": "; font-weight: 600; color: var(--ink) }
   .features .wrap { gap: 0; padding-block: 10px; max-width: 460px }
   .features .wrap > div { flex-direction: row; align-items: center; width: 100%; padding: 22px 4%; gap: 22px }
   .features .wrap > div + div { padding-left: 4%; border-top: 1px solid #ffffff36; border-left: 0 }
   .features p { margin-top: 3px }
   .features .icon { width: 30px }
-  .split, #painel .wrap { max-width: 520px }
-  .split, #painel, #lista { padding-block: 68px }
-  .label { margin-bottom: 22px }
-  ol { margin-top: 16px }
-  li { font-size: 16px; padding-block: 14px }
-  .demo { padding: 22px 18px }
-  .demo .caption { min-height: 3.1em }
-  .simulate { font-size: 15px; gap: 8px }
-  .desc, #lista p { font-size: 17px }
-  .metrics { gap: 14px; margin-top: 34px }
-  .metrics > div { padding: 28px }
-  .info { gap: 64px }
-  summary { font-size: 16px }
+  .split, .quadro { max-width: 520px }
+  .faixa, #lista, .duvidas, .chamada { padding-block: 68px }
+  .venda-topo { padding-top: 68px }
+  .desc, .chamada p { font-size: 17px }
+  .duvidas summary { font-size: 16px }
+  footer .wrap { grid-template-columns: 1fr 1fr; gap: 32px 24px; padding-block: 44px 52px }
+  footer .wrap > div:first-child { grid-column: 1 / -1 }
 }
 @media (max-width: 480px) {
   .lead { font-size: 16px; max-width: 23em }
   .waitlist { padding: 5px }
   .waitlist label { padding-left: 10px; gap: 8px }
-  .waitlist .btn, .intro .btn { font-size: 14px; gap: 7px; padding-inline: 14px; min-height: 46px }
+  .waitlist .btn { font-size: 14px; gap: 7px; padding-inline: 16px; min-height: 46px }
   .waitlist .icon { width: 17px }
   .waitlist input[type=email] { height: 46px; font-size: 16px }
   .waitlist input::placeholder { font-size: 14px }
 }
 @media (max-width: 380px) {
-  .actions { gap: 2px }
-  .actions .btn { padding-inline: 10px; font-size: 13px }
+  .actions .btn { padding-inline: 12px; font-size: 13px }
   .brand { font-size: 31px; gap: 6px }
-  .actions .btn .icon, .waitlist label .icon, .shirt { display: none }
-  .fine { font-size: 12px }
-  .waitlist .btn, .intro .btn { padding-inline: 12px }
-  .simulate { font-size: 14px }
+}
+/* No celular e no tablet em pé, a cena fica em cima e os passos embaixo. */
+@media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
+  .quadro { grid-template-columns: 1fr; gap: 40px }
+  .cena { order: -1 }
+}
+/* No celular os vãos ficam mais altos e as colunas mais finas. */
+@container (max-width: 520px) {
+  .vaos { grid-template-columns: 2.7cqi 25.6cqi 2.7cqi 34cqi 2.7cqi 25.6cqi 2.7cqi }
+  .nicho { --t: 24.6cqi; --varal: 9.5cqi; height: 42cqi; margin-inline: 1.5cqi }
+  .centro .nicho { --t: 33cqi; --varal: 12cqi; height: 53cqi }
+  .atico { padding-block: 3cqi }
+  .tag { top: 29cqi; right: 2% }
+  .vao p { padding-block: 2.2cqi 2.6cqi }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth }
-  a, button, summary, .icon { transition: color .2s, background-color .2s, transform .2s }
-  .btn:hover .icon, .text-link:hover .icon { transform: translateX(3px) }
-  .simulate:hover .icon { transform: rotate(45deg) }
+  /* app.js põe a classe depois que a página abre: quem chega por /produto#canais cai direto na seção. */
+  .aberta { scroll-behavior: smooth }
+  a, button, summary, .icon { transition: color .2s, background-color .2s, border-color .2s, transform .2s }
+  .topo { transition: background-color .25s }
+  .text-link:hover .icon { transform: translateX(3px) }
+  .menu[open] .opcoes { animation: abrir .16s ease-out }
+  @keyframes abrir { from { opacity: 0; transform: translateY(-6px) } }
+
+  /* app.js liga .animada quando a cena e os passos cabem inteiros na tela. */
+  .animada .trilho { height: 380vh }
+  .animada .quadro { position: sticky; top: var(--topo); height: calc(100vh - var(--topo)); height: calc(100svh - var(--topo)); padding-block: 16px }
+  .animada .cena { width: min(100%, (100svh - var(--topo) - 48px) * 1.32) }
+  .animada .nicho :is(svg, .tag), .animada .porta, .animada .saldo i { will-change: transform }
+  .animada .passos li, .animada .passos h3 { color: var(--quiet); transition: color .3s }
+  .animada .passos li::before { transition: color .3s, background-color .3s, border-color .3s }
+  .animada .passos li:not(:last-child)::after {
+    background: linear-gradient(var(--accent) 0 0) no-repeat var(--border);
+    background-size: 100% calc(clamp(0, (var(--curso) - var(--desde)) * 3, 1) * 100%);
+  }
+  .passos li:nth-child(1) { --desde: 0 }
+  .passos li:nth-child(2) { --desde: .34 }
+  .animada[data-passo="1"] .passos li:nth-child(1), .animada[data-passo="2"] .passos li:nth-child(2), .animada[data-passo="3"] .passos li:nth-child(3) { color: var(--body) }
+  .animada[data-passo="1"] .passos li:nth-child(1) h3, .animada[data-passo="2"] .passos li:nth-child(2) h3, .animada[data-passo="3"] .passos li:nth-child(3) h3 { color: var(--ink) }
+  .animada .passos li:nth-child(1)::before, .animada[data-passo="2"] .passos li:nth-child(2)::before, .animada[data-passo="3"] .passos li:nth-child(n+2)::before { background: var(--button); border-color: transparent; color: var(--button-text) }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px), (prefers-reduced-motion: no-preference) and (max-width: 960px) and (orientation: portrait) {
+  .animada .trilho { height: 340vh }
+  .animada .quadro { grid-template-rows: auto auto; align-content: center; gap: 26px }
+  .animada .cena { justify-self: center; width: min(100%, (100svh - var(--topo) - 200px) * 1.12) }
+  /* Um passo por vez, no mesmo lugar. */
+  .animada .passos { display: grid }
+  .animada .passos li { grid-area: 1 / 1; padding: 0 0 0 54px; opacity: 0; transition: opacity .25s; font-size: 16px }
+  .animada .passos li::after { display: none }
+  .animada[data-passo="1"] .passos li:nth-child(1), .animada[data-passo="2"] .passos li:nth-child(2), .animada[data-passo="3"] .passos li:nth-child(3) { opacity: 1 }
 }

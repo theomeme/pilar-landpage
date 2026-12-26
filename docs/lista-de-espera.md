@@ -1,6 +1,6 @@
 # Lista de espera no Google Sheets
 
-O formulário da landing page envia cada e-mail para uma planilha do Google, por meio de um pequeno script (Google Apps Script). Enquanto a URL do script não estiver configurada, o formulário funciona em modo demonstração e não envia nada.
+O formulário da página inicial envia cada e-mail para uma planilha do Google, por meio de um pequeno script (Google Apps Script). Enquanto a URL do script não estiver configurada, o formulário funciona em modo demonstração e não envia nada.
 
 ## Configurar (uns 5 minutos)
 
@@ -19,7 +19,12 @@ O formulário da landing page envia cada e-mail para uma planilha do Google, por
    const LISTA_DE_ESPERA_URL = '';
    ```
 
-Pronto. A primeira inscrição cria a aba **Inscritos** com as colunas `data`, `email`, `origem` (formulário do topo ou do final) e `pagina`.
+Pronto. A primeira inscrição cria a aba **Inscritos** com as colunas `data`, `email`, `origem` e `pagina`.
+
+A `origem` diz qual aviso a pessoa pediu:
+
+- `pausa-automatica`: saber quando a pausa automática chegar. É a única que o site envia hoje.
+- `topo` ou `final`: saber quando o teste do Pilar começar. Vem dos formulários antigos.
 
 ## Bom saber
 
@@ -27,4 +32,4 @@ Pronto. A primeira inscrição cria a aba **Inscritos** com as colunas `data`, `
 - **Spam:** o formulário tem um campo invisível que só robôs preenchem; essas inscrições são descartadas.
 - **Mudou o script?** Use **Implantar > Gerenciar implantações > editar (lápis) > Versão: Nova versão**. Assim a URL continua a mesma. Uma "Nova implantação" gera outra URL.
 - **Confirmação na página:** por limitação do Google, a página não consegue ler a resposta do script. A mensagem "Cadastro enviado." indica que o navegador concluiu o envio. Ela não confirma a gravação na planilha. Teste uma inscrição e confira se ela apareceu na planilha.
-- **LGPD:** a planilha guarda e-mails de pessoas. Mantenha o compartilhamento restrito e use os e-mails só para avisar sobre o lançamento.
+- **LGPD:** a planilha guarda e-mails de pessoas. Mantenha o compartilhamento restrito e use cada e-mail só para o aviso que a pessoa pediu.

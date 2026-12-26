@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pilar | Controle de estoque para quem vende em vários canais</title>
-  <meta name="description" content="Anuncia a mesma peça no Mercado Livre, na Amazon e no Enjoei? Simule uma venda e entre na lista de espera para testar a sincronização de estoque do Pilar.">
+  <meta name="description" content="Anuncia a mesma peça no Mercado Livre e no Enjoei? O Pilar junta o estoque em um lugar só e mostra quais anúncios pausar quando a peça é vendida.">
   <link rel="icon" href="assets/pilar.svg">
   <script>
     try {
@@ -17,144 +17,234 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
-<body id="inicio">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-  <symbol id="ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
-  <symbol id="ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-  <symbol id="ChartColumnIncreasing" viewBox="0 0 24 24"><path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/></symbol>
   <symbol id="Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+  <symbol id="ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="Clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="Link2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/></symbol>
   <symbol id="Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
   <symbol id="Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
   <symbol id="Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
-  <symbol id="PackageOpen" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/></symbol>
   <symbol id="Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-  <symbol id="RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-  <symbol id="Shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
   <symbol id="Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
-  <symbol id="Wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
   <symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+
+  <!-- Jaqueta da cena "Como funciona". O lado esquerdo é desenhado uma vez e espelhado. -->
+  <radialGradient id="desbotado"><stop class="luz" offset="0"/><stop class="luz fim" offset="1"/></radialGradient>
+  <g id="lado">
+    <path class="tecido" d="M62 65C47 70 41 84 37 104L21 194c-1 6 1 8 6 9l20 4c5 1 7-1 8-5l19-70 2-40Z"/>
+    <ellipse cx="45" cy="128" rx="13" ry="44" transform="rotate(10 45 128)" fill="url(#desbotado)"/>
+    <path class="barra" d="M23.5 180 21 194c-1 6 1 8 6 9l20 4c5 1 7-1 8-5l3.7-13.5Z"/>
+    <path class="fio" d="m24.5 184 33 8"/>
+    <path class="tecido" d="M120 80 95 48 62 65c7 20 11 38 11 57l-2 89h49Z"/>
+    <ellipse cx="93" cy="160" rx="15" ry="46" fill="url(#desbotado)"/>
+    <path class="vinco" d="M62 65c7 20 11 38 11 57M70.5 104H113M83 121l13 90M105 121l-1 90"/>
+    <path class="fio" d="M66 66c7 20 10 38 10.5 55M73 107.5h5M86 122l13 88M71.5 101H113"/>
+    <path class="aba" d="M79 104h29v13l-14.5 9L79 117Z"/>
+    <path class="fio" d="M81.5 104v11.5l12 7.5 12-7.5V104"/>
+    <circle class="botao" cx="93.5" cy="117" r="2.3"/>
+    <path class="aba" d="M94 46c-6 10-10 21-13 33l26 10 13-10C108 73 99 61 94 46Z"/>
+    <path class="fio" d="m84.5 77 22 8.5 10-7.5"/>
+  </g>
+  <symbol id="cabide" viewBox="0 0 240 240">
+    <path class="gancho" d="M120 46V34c0-5 9-6 9-14a9 9 0 1 0-18 0"/>
+    <path class="madeira" d="M116 44 57 73c-8 4-6 13 3 13h120c9 0 11-9 3-13l-59-29c-3-1.5-5-1.5-8 0Z"/>
+  </symbol>
+  <symbol id="jaqueta" viewBox="0 0 240 240">
+    <path class="forro" d="M94 47c8-8 44-8 52 0l-8 22-18 12-18-12Z"/>
+    <rect class="etiqueta" x="112" y="50" width="16" height="9" rx="1"/>
+    <use href="#lado"/>
+    <use href="#lado" transform="matrix(-1 0 0 1 240 0)"/>
+    <path class="tecido" d="M113 83.5 120 79l7 4.5V211h-14Z"/>
+    <path class="vinco" d="M113 83.5V211M127 83.5V211"/>
+    <path class="fio" d="M115.5 84V210M124.5 84V210"/>
+    <path class="barra" d="M71 210h98v14c0 2-1 3-3 3H74c-2 0-3-1-3-3Z"/>
+    <path class="fio" d="M72 213.5h96M72 223.5h96"/>
+    <g class="botao"><circle cx="120" cy="93" r="2.7"/><circle cx="120" cy="113" r="2.7"/><circle cx="120" cy="133" r="2.7"/><circle cx="120" cy="153" r="2.7"/><circle cx="120" cy="173" r="2.7"/><circle cx="120" cy="193" r="2.7"/><circle cx="120" cy="218.5" r="2.9"/></g>
+  </symbol>
+  <symbol id="contorno" viewBox="0 0 240 240">
+    <path d="M94 47 62 65C47 70 41 84 37 104L21 194c-1 6 1 8 6 9l20 4c5 1 7-1 8-5l17-62-1 84c0 2 1 3 3 3h92c2 0 3-1 3-3l-1-84 17 62c1 4 3 6 8 5l20-4c5-1 7-3 6-9l-16-90c-4-20-10-34-25-39l-32-18-26 32Z"/>
+  </symbol>
 </svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="hero">
-  <img class="landscape" src="assets/arco.jpg" alt="" width="2400" height="1350" fetchpriority="high">
-  <div class="wrap">
-    <nav aria-label="Principal">
-      <a class="brand" href="#inicio"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a>
-      <div class="links" id="links">
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#painel">Painel</a>
-        <a href="#precos">Preços</a>
-        <a href="#duvidas">Dúvidas</a>
-      </div>
-      <div class="actions">
-        <button type="button" class="theme" aria-label="Ativar tema escuro"><svg aria-hidden="true" class="icon"><use href="#Moon"/></svg><svg aria-hidden="true" class="icon"><use href="#Sun"/></svg></button>
-        <a href="#lista" class="btn">Lista de espera <svg aria-hidden="true" class="icon"><use href="#ArrowUpRight"/></svg></a>
-        <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true" class="icon"><use href="#Menu"/></svg><svg aria-hidden="true" class="icon"><use href="#X"/></svg></button>
-      </div>
-    </nav>
-    <div class="intro" id="conteudo" tabindex="-1">
-      <div class="label open">Lista de espera aberta</div>
-      <h1>Evite vender <br>a mesma peça <br><em>duas vezes.</em></h1>
-      <p class="lead">Quando você vender a última unidade no Mercado&nbsp;Livre, o Pilar vai pausar os anúncios da peça na Amazon e no Enjoei.</p>
-      <form method="post" class="waitlist" data-origem="topo" aria-label="Lista de espera">
-        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <label><svg aria-hidden="true" class="icon"><use href="#Mail"/></svg><input type="email" name="email" aria-label="Seu e-mail" placeholder="Seu e-mail" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" title="Inclua o domínio completo, como exemplo.com"></label>
-        <button type="submit" class="btn"><span>Entrar na lista</span> <svg aria-hidden="true" class="icon"><use href="#ArrowRight"/></svg></button>
-      </form>
-      <p role="status"></p>
-      <p class="fine"><svg aria-hidden="true" class="icon"><use href="#Check"/></svg> Só vamos avisar quando o teste começar.</p>
+<header class="topo">
+  <nav class="wrap" aria-label="Principal">
+    <a class="brand" href="index.html"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a>
+    <div class="links" id="links">
+      <details class="menu">
+        <summary>Produto <svg aria-hidden="true" class="icon"><use href="#ChevronDown"/></svg></summary>
+        <div class="opcoes">
+          <a href="produto.html#estoque"><b>Estoque</b> <span>Catálogo, quantidade e valor</span></a>
+          <a href="produto.html#canais"><b>Canais de venda</b> <span>Mercado Livre, Enjoei e Amazon</span></a>
+          <a href="produto.html#avisos"><b>Avisos de pausa</b> <span>O que tirar do ar quando a peça sai</span></a>
+          <a href="produto.html#em-breve"><b>Em desenvolvimento</b> <span>Pausa automática e repasses</span></a>
+        </div>
+      </details>
+      <a href="precos.html">Preços</a>
+      <details class="menu">
+        <summary>Recursos <svg aria-hidden="true" class="icon"><use href="#ChevronDown"/></svg></summary>
+        <div class="opcoes">
+          <a href="recursos.html#primeiros-passos"><b>Primeiros passos</b> <span>Do cadastro à primeira venda</span></a>
+          <a href="recursos.html#duvidas"><b>Dúvidas frequentes</b> <span>Contas, canais e estoque</span></a>
+          <a href="index.html#lista"><b>Novidades por e-mail</b> <span>Saiba quando a pausa automática chegar</span></a>
+        </div>
+      </details>
+      <a class="entrar" href="https://pilar-app.vercel.app/login">Entrar</a>
     </div>
-  </div>
+    <div class="actions">
+      <button type="button" class="theme" aria-label="Ativar tema escuro"><svg aria-hidden="true" class="icon"><use href="#Moon"/></svg><svg aria-hidden="true" class="icon"><use href="#Sun"/></svg></button>
+      <a class="entrar" href="https://pilar-app.vercel.app/login">Entrar</a>
+      <a class="btn" href="https://pilar-app.vercel.app/login">Testar grátis</a>
+      <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true" class="icon"><use href="#Menu"/></svg><svg aria-hidden="true" class="icon"><use href="#X"/></svg></button>
+    </div>
+  </nav>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
+  <section class="hero">
+    <img class="landscape" src="assets/arco.jpg" alt="" width="2400" height="1350" fetchpriority="high">
+    <div class="wrap">
+      <div class="intro">
+        <a class="novidade" href="produto.html#canais"><b>Novo</b> Importe seus anúncios do Mercado&nbsp;Livre</a>
+        <h1>Evite vender <br>a mesma peça <br><em>duas vezes.</em></h1>
+        <p class="lead">O Pilar junta o estoque do Mercado&nbsp;Livre e do Enjoei em um lugar só. Quando a última peça sai, ele mostra quais anúncios pausar.</p>
+        <div class="acoes">
+          <a class="btn" href="https://pilar-app.vercel.app/login">Testar grátis</a>
+          <a class="btn suave" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="fine"><svg aria-hidden="true" class="icon"><use href="#Check"/></svg> Você entra pelo e-mail, sem senha e sem cartão.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="features">
     <div class="wrap">
-      <div><svg aria-hidden="true" class="icon"><use href="#RefreshCw"/></svg><div><h2>Estoque</h2><p>Confira quantas peças restam.</p></div></div>
-      <div><svg aria-hidden="true" class="icon"><use href="#Wallet"/></svg><div><h2>Repasses</h2><p>Veja quanto cada canal vai pagar.</p></div></div>
-      <div><svg aria-hidden="true" class="icon"><use href="#ChartColumnIncreasing"/></svg><div><h2>Custo do estoque</h2><p>Consulte quanto pagou pelas peças.</p></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#Download"/></svg><div><h2>Mercado Livre</h2><p>Conecte a conta e importe os anúncios.</p></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#Link2"/></svg><div><h2>Enjoei</h2><p>Cole o link e registre a venda.</p></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#Clock"/></svg><div><h2>Amazon</h2><p>Em breve.</p></div></div>
     </div>
   </div>
-  <section id="como-funciona" class="wrap split">
-    <div>
-      <div class="label">Como funciona</div>
-      <h2>Simule a venda <br><em>de uma jaqueta</em></h2>
-      <ol>
-        <li>Você anuncia a mesma jaqueta em três canais. Só tem uma em estoque.</li>
-        <li>Depois de conectar as contas ao Pilar, você vincula os anúncios pelo código ou pelo título da jaqueta.</li>
-        <li>Um cliente compra a jaqueta no Mercado&nbsp;Livre. O que muda nos outros dois canais?</li>
-      </ol>
-    </div>
-    <div class="demo">
-      <div class="product">
-        <div class="shirt"><svg aria-hidden="true" class="icon"><use href="#Shirt"/></svg></div>
-        <div><h3>Jaqueta jeans</h3><p>Código 0042 · Tamanho M</p></div>
-        <strong id="balance">1 peça</strong>
-      </div>
-      <div class="channels">
-        <div>Mercado Livre <span>Ativo</span></div>
-        <div>Amazon <span>Ativo</span></div>
-        <div>Enjoei <span>Ativo</span></div>
-      </div>
-      <button class="btn simulate" type="button"><svg aria-hidden="true" class="icon"><use href="#RefreshCw"/></svg><span>Simular venda</span></button>
-      <p class="caption" role="status">Esta simulação não altera anúncios reais.</p>
-    </div>
-  </section>
 
-  <section id="painel">
-    <div class="wrap">
-      <div class="label">Prévia do painel</div>
-      <h2>Repasses e <em>custo do estoque</em></h2>
-      <p class="desc">Neste exemplo, a loja pagou R$ 4.760 pelas 61 peças que estão à venda há mais de 90 dias.</p>
-      <div class="metrics">
-        <div>
-          <h3>Repasses nos próximos 30 dias</h3>
-          <strong>R$ 8.430</strong>
-          <div class="bar"><span style="width:60.74%"></span><span style="width:26.93%"></span></div>
-          <dl>
-            <div><dt>Mercado Livre</dt><dd>R$ 5.120</dd></div>
-            <div><dt>Amazon</dt><dd>R$ 2.270</dd></div>
-            <div><dt>Enjoei</dt><dd>R$ 1.040</dd></div>
-          </dl>
+  <!-- A cena abaixo é decorativa: a lista conta a mesma história em texto.
+       Sem JavaScript ou com movimento reduzido, tudo aparece no estado final. -->
+  <section id="como-funciona" class="venda" data-passo="3">
+    <div class="wrap venda-topo">
+      <h2>Acompanhe a venda <em>de uma jaqueta</em></h2>
+      <p class="desc">Só existe uma, e ela está anunciada em três lugares.</p>
+    </div>
+    <div class="trilho">
+      <div class="quadro wrap">
+        <ol class="passos">
+          <li><h3>Uma jaqueta, três anúncios</h3><p>Você tem uma peça e anuncia no Mercado&nbsp;Livre, na Amazon e no Enjoei ao mesmo tempo.</p></li>
+          <li><h3>Ela vende no Mercado&nbsp;Livre</h3><p>O estoque vai a zero, mas os outros dois anúncios continuam no ar. É aí que a venda dupla acontece.</p></li>
+          <li><h3>O Pilar pausa os outros dois</h3><p>Em breve, isso acontece sozinho, antes que alguém compre uma jaqueta que você não tem mais.</p></li>
+        </ol>
+        <div class="cena" aria-hidden="true">
+          <div class="arco">
+            <div class="atico">
+              <p><b>Jaqueta jeans</b> <span>Tamanho M, código 0042</span></p>
+              <p class="saldo"><span>Em estoque</span> <b><i>1</i><i>0</i></b></p>
+            </div>
+            <div class="vaos">
+              <i class="coluna"></i>
+              <div class="vao">
+                <div class="nicho"><svg class="cabide"><use href="#cabide"/></svg><svg class="peca"><use href="#jaqueta"/></svg><svg class="contorno"><use href="#contorno"/></svg><div class="porta"></div></div>
+                <p><b>Amazon</b> <span class="estado"><i class="ativo">Ativo</i><i class="alerta">Ainda ativo</i><i class="pausado">Pausado</i></span></p>
+              </div>
+              <i class="coluna"></i>
+              <div class="vao centro">
+                <div class="nicho"><svg class="cabide"><use href="#cabide"/></svg><svg class="peca"><use href="#jaqueta"/></svg><span class="tag">Vendida</span></div>
+                <p><b>Mercado Livre</b> <span class="estado"><i class="ativo">Ativo</i><i class="vendido">Vendido</i></span></p>
+              </div>
+              <i class="coluna"></i>
+              <div class="vao">
+                <div class="nicho"><svg class="cabide"><use href="#cabide"/></svg><svg class="peca"><use href="#jaqueta"/></svg><svg class="contorno"><use href="#contorno"/></svg><div class="porta"></div></div>
+                <p><b>Enjoei</b> <span class="estado"><i class="ativo">Ativo</i><i class="alerta">Ainda ativo</i><i class="pausado">Pausado</i></span></p>
+              </div>
+              <i class="coluna"></i>
+            </div>
+          </div>
         </div>
-        <div><svg aria-hidden="true" class="icon"><use href="#Layers"/></svg><h3>Custo das peças em estoque</h3><strong>R$ 23.910</strong><p>412 peças</p></div>
-        <div><svg aria-hidden="true" class="icon"><use href="#PackageOpen"/></svg><h3>Sem venda há mais de 90 dias</h3><strong>R$ 4.760</strong><p>Custo de 61 peças</p></div>
       </div>
     </div>
+    <p class="caption wrap">Simulação com dados fictícios. A pausa automática ainda está em desenvolvimento.</p>
   </section>
-
-  <div class="wrap split info">
-    <section id="precos">
-      <div class="label">Preços previstos</div>
-      <h2>Plano <em>grátis</em></h2>
-      <p class="desc">Você poderá cadastrar até 20 produtos sem pagar. Acima desse limite, a mensalidade prevista é de <b>R$ 49 a R$ 99</b>.</p>
-      <p class="caption">Os valores e o limite do plano grátis podem mudar até o lançamento.</p>
-      <a href="#lista" class="text-link">Entrar na lista de espera <svg aria-hidden="true" class="icon"><use href="#ArrowRight"/></svg></a>
-    </section>
-    <section id="duvidas">
-      <h2>Dúvidas frequentes</h2>
-      <details><summary>Para quem é o Pilar? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>O Pilar é para quem anuncia a mesma peça em mais de um canal. Um brechó, por exemplo, pode anunciar a mesma jaqueta no Enjoei e no Mercado Livre.</p></details>
-      <details><summary>O Pilar já pausa os anúncios? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Ainda não. Hoje você cadastra as peças e registra as vendas do Enjoei manualmente. Estamos desenvolvendo a sincronização entre Mercado Livre, Amazon e Enjoei.</p></details>
-      <details><summary>E se eu tiver mais de uma unidade? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Se você tiver três jaquetas iguais e vender uma, o Pilar vai mostrar duas disponíveis nos três canais. Os anúncios vão continuar ativos até você vender a última.</p></details>
-      <details><summary>Como funciona a lista de espera? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Os primeiros inscritos terão prioridade no teste fechado. Quem participar poderá sugerir melhorias.</p></details>
-    </section>
-  </div>
 
   <section id="lista">
+    <div class="wrap split">
+      <div>
+        <h2>Hoje o Pilar avisa. <br>Em breve, <em>pausa sozinho.</em></h2>
+        <p class="desc">Quando a última peça sai, o sino mostra quais anúncios ainda estão no ar. Você abre, pausa e confirma.</p>
+        <p class="desc">Quer saber quando a pausa automática chegar? Deixe seu e-mail.</p>
+        <form method="post" class="waitlist" data-origem="pausa-automatica" aria-label="Aviso sobre a pausa automática">
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <label><svg aria-hidden="true" class="icon"><use href="#Mail"/></svg><input type="email" name="email" aria-label="Seu e-mail" placeholder="Seu e-mail" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" title="Inclua o domínio completo, como exemplo.com"></label>
+          <button type="submit" class="btn"><span>Me avise</span></button>
+        </form>
+        <p role="status"></p>
+        <p class="fine"><svg aria-hidden="true" class="icon"><use href="#Check"/></svg> Só vamos escrever sobre a pausa automática.</p>
+      </div>
+      <figure class="tela">
+        <img class="claro" src="assets/aviso-claro.png" width="848" height="594" loading="lazy" alt="Aviso do Pilar: a bolsa de couro caramelo está sem estoque, mas o anúncio no Mercado Livre continua ativo. Botões Abrir anúncio e Já pausei.">
+        <img class="escuro" src="assets/aviso-escuro.png" width="848" height="594" loading="lazy" alt="Aviso do Pilar: a bolsa de couro caramelo está sem estoque, mas o anúncio no Mercado Livre continua ativo. Botões Abrir anúncio e Já pausei.">
+        <figcaption>Tela do Pilar com dados fictícios.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="duvidas" class="duvidas">
+    <div class="wrap split">
+      <div>
+        <h2>Dúvidas frequentes</h2>
+        <a href="recursos.html#duvidas" class="text-link">Ver todas as dúvidas <svg aria-hidden="true" class="icon"><use href="#ArrowRight"/></svg></a>
+      </div>
+      <div>
+        <details><summary>Para quem é o Pilar? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>O Pilar é para quem anuncia a mesma peça em mais de um canal. Um brechó, por exemplo, pode anunciar a mesma jaqueta no Enjoei e no Mercado Livre.</p></details>
+        <details><summary>O Pilar já pausa os anúncios? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Ainda não. Hoje o Pilar avisa quais anúncios precisam sair do ar, e você pausa. Estamos desenvolvendo a pausa automática.</p></details>
+        <details id="precos"><summary>Quanto custa? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>Hoje, nada. No lançamento, o plano grátis deve cobrir até 20 peças. <a href="precos.html">Veja os preços previstos</a>.</p></details>
+        <details><summary>E se eu tiver mais de uma unidade? <svg aria-hidden="true" class="icon"><use href="#Plus"/></svg></summary><p>A quantidade fica na peça. Se você tiver três jaquetas iguais e vender uma, restam duas e os anúncios continuam ativos até a última sair.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada">
     <div class="wrap">
-      <h2>Entre na lista de espera</h2>
-      <p>Avisaremos por e-mail quando o teste do Pilar começar.</p>
-      <form method="post" class="waitlist" data-origem="final" aria-label="Lista de espera no final da página">
-        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <label><svg aria-hidden="true" class="icon"><use href="#Mail"/></svg><input type="email" name="email" aria-label="Seu e-mail" placeholder="Seu e-mail" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" title="Inclua o domínio completo, como exemplo.com"></label>
-        <button type="submit" class="btn"><span>Entrar na lista</span> <svg aria-hidden="true" class="icon"><use href="#ArrowRight"/></svg></button>
-      </form>
-      <p role="status"></p>
+      <h2>Cadastre a primeira peça hoje</h2>
+      <p>É grátis para testar, e você entra só com o e-mail.</p>
+      <a class="btn" href="https://pilar-app.vercel.app/login">Testar grátis</a>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#inicio"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a><a class="text-link" href="#inicio">Voltar ao topo <svg aria-hidden="true" class="icon"><use href="#ArrowUp"/></svg></a></div></footer>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/pilar.svg" width="32" height="34" alt="">Pilar</a>
+      <p>Controle de estoque para quem vende peças únicas em mais de um canal.</p>
+    </div>
+    <div>
+      <h2>Produto</h2>
+      <a href="produto.html#estoque">Estoque</a>
+      <a href="produto.html#canais">Canais de venda</a>
+      <a href="produto.html#avisos">Avisos de pausa</a>
+      <a href="produto.html#em-breve">Em desenvolvimento</a>
+      <a href="precos.html">Preços</a>
+    </div>
+    <div>
+      <h2>Recursos</h2>
+      <a href="recursos.html#primeiros-passos">Primeiros passos</a>
+      <a href="recursos.html#duvidas">Dúvidas frequentes</a>
+      <a href="index.html#lista">Novidades por e-mail</a>
+    </div>
+    <div>
+      <h2>Conta</h2>
+      <a href="https://pilar-app.vercel.app/login">Entrar</a>
+      <a href="https://pilar-app.vercel.app/login">Testar grátis</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
